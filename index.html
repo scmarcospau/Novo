@@ -10,8 +10,8 @@
       --card: #ffffff;
       --ink: #102038;
       --muted: #5b6b82;
-      --lcd-fg: #f2f8ff;
-      --lcd-dim: #c3dcff;
+      --lcd-fg: #e8f3ff;
+      --lcd-dim: #bdd8ff;
       --accent: #0f62fe;
       --border: #d7e0ec;
     }
@@ -111,52 +111,83 @@
       pointer-events: none;
     }
 
-    /* Display ampliado para ocupar o visor azul completo sem cortar nada */
+    /* Visor LCD ampliado para ocupar toda a área azul da tela */
     .lcd-overlay {
       position: absolute;
-      left: 31.7%;
-      top: 24.1%;
-      width: 36.6%;
-      height: 15.8%;
-      background: linear-gradient(180deg, #2b5ec4 0%, #173b84 100%);
-      border-radius: 3px;
-      padding: 3.5px 5.5px;
+      left: 30.8%;
+      top: 23.3%;
+      width: 38.4%;
+      height: 17.3%;
+      background: linear-gradient(180deg, #2557bd 0%, #163a88 100%);
+      border-radius: 4px;
+      padding: 4px 7px;
       color: var(--lcd-fg);
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 8px rgba(5, 14, 42, 0.65);
+      box-shadow: inset 0 0 9px rgba(5, 14, 42, 0.7);
       pointer-events: none;
       overflow: hidden;
     }
 
-    .lcd-line {
+    .lcd-r1 {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 2px;
-      font-size: clamp(6.6px, 1.62vw, 8.8px);
+      font-size: clamp(7.2px, 1.75vw, 9.6px);
       line-height: 1.05;
       font-weight: 700;
       white-space: nowrap;
+      padding-right: 4px;
     }
 
-    .lcd-line.param-stack {
+    .lcd-r2 {
+      display: flex;
       justify-content: space-between;
+      align-items: center;
+      font-size: clamp(7.8px, 1.9vw, 10.4px);
+      line-height: 1.06;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #ffffff;
+    }
+
+    .lcd-r2-val {
+      font-size: clamp(8.4px, 2.1vw, 11.4px);
+      padding-right: 4px;
+    }
+
+    .lcd-r3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: clamp(7.0px, 1.7vw, 9.2px);
+      line-height: 1.04;
+      font-weight: 700;
+      white-space: nowrap;
       color: var(--lcd-dim);
-      font-size: clamp(6.1px, 1.48vw, 8px);
+      padding-left: 8px;
     }
 
-    .lcd-line.ch-stack {
+    .lcd-r4 {
+      text-align: center;
+      font-size: clamp(6.6px, 1.6vw, 8.8px);
+      line-height: 1.04;
+      font-weight: 700;
+      color: var(--lcd-dim);
+      white-space: nowrap;
+    }
+
+    .lcd-r5, .lcd-r6 {
+      display: flex;
       justify-content: space-between;
-      font-size: clamp(6.3px, 1.54vw, 8.4px);
-    }
-
-    .lcd-blink {
-      background: rgba(255, 255, 255, 0.28);
+      align-items: center;
+      font-size: clamp(7.6px, 1.85vw, 10.2px);
+      line-height: 1.06;
+      font-weight: 700;
+      white-space: nowrap;
       padding: 0 2px;
-      border-radius: 2px;
     }
 
     /* LED principal alinhado ao ponto verde na base do aparelho */
@@ -349,19 +380,26 @@
       <img class="panel-img" src="./painel2.jpg" alt="Painel Frontal Neurodyn II" />
 
       <div class="lcd-overlay" id="lcdScreen">
-        <div class="lcd-line">
-          <span id="lcdMode">*TENS CONV</span>
-          <span id="lcdTimer">20:00</span>
+        <div class="lcd-r1">
+          <span id="lcdTopLeft">*Est.manual</span>
+          <span id="lcdTopRight">min</span>
         </div>
-        <div class="lcd-line param-stack">
-          <span id="lcdParamStack">F:100Hz T:100us MAN</span>
+        <div class="lcd-r2">
+          <span id="lcdSelName">►Timer</span>
+          <span id="lcdSelVal" class="lcd-r2-val">20</span>
         </div>
-        <div class="lcd-line param-stack">
-          <span id="lcdCycleStack">R:0 ON:0 D:0 OF:0 STOP</span>
+        <div class="lcd-r3">
+          <span id="lcdNextName">Corrente</span>
+          <span id="lcdRunTag"></span>
         </div>
-        <div class="lcd-line ch-stack">
-          <span id="lcdCh12">ch1:00 ch2:00</span>
-          <span id="lcdCh34">ch3:00 ch4:00</span>
+        <div class="lcd-r4">Intensidade (mA)</div>
+        <div class="lcd-r5">
+          <span id="lcdCh1">ch1:  0</span>
+          <span id="lcdCh3">ch3:  0</span>
+        </div>
+        <div class="lcd-r6">
+          <span id="lcdCh2">ch2:  0</span>
+          <span id="lcdCh4">ch4:  0</span>
         </div>
       </div>
 
@@ -414,17 +452,17 @@
       <div id="tab-cases" class="tab-pane">
         <div class="case-card">
           <h4>1. Analgesia Aguda — Entorse Lateral de Tornozelo</h4>
-          <p>TENS Convencional (Teoria das Comportas): F = 100 Hz, T = 100 µs, Timer 20 min. Elevar intensidade até parestesia forte sem contração.</p>
+          <p>Corrente: TENS | Modo: Convencional | VIF: OFF | Frequencia: 100 Hz | Pulso: 100 us | Timer: 20 min.</p>
           <button class="btn-apply" data-case="0">Carregar no Aparelho</button>
         </div>
         <div class="case-card">
           <h4>2. Dor Lombar Crônica — Liberação de Endorfinas</h4>
-          <p>TENS Burst / Acupuntura: F = 4 Hz, T = 250 µs, Timer 30 min. Intensidade no limiar motor leve e rítmico.</p>
+          <p>Corrente: TENS | Modo: Burst | VIF: OFF | Frequencia: 4 Hz | Pulso: 250 us | Timer: 30 min.</p>
           <button class="btn-apply" data-case="1">Carregar no Aparelho</button>
         </div>
         <div class="case-card">
           <h4>3. Fortalecimento Pós-LCA (Quadríceps)</h4>
-          <p>Corrente Russa (2.500 Hz modulada a 50 Hz): Rise 2s, ON 8s, Decay 2s, OFF 12s, Timer 15 min.</p>
+          <p>Corrente: RUSSA | Modo: Sincronizado | Frequencia: 50 Hz | Rise: 2s | On: 8s | Decay: 2s | Off: 12s | Timer: 15 min.</p>
           <button class="btn-apply" data-case="2">Carregar no Aparelho</button>
         </div>
       </div>
@@ -432,57 +470,80 @@
   </div>
 
   <script>
-    const MODES = [
-      { id: "TENS", sub: "CONV", f: 100, t: 100, rise: 0, on: 0, decay: 0, off: 0, timer: 20 },
-      { id: "TENS", sub: "VIF",  f: 80,  t: 150, rise: 0, on: 0, decay: 0, off: 0, timer: 20 },
-      { id: "TENS", sub: "BURST",f: 4,   t: 250, rise: 0, on: 0, decay: 0, off: 0, timer: 30 },
-      { id: "FES",  sub: "SYNC", f: 50,  t: 250, rise: 2, on: 6, decay: 2, off: 10, timer: 20 },
-      { id: "RUSSA",sub: "2.5K", f: 50,  t: 200, rise: 2, on: 8, decay: 2, off: 12, timer: 15 }
-    ];
+    const CORRENTES = ["TENS", "FES", "RUSSA"];
+    const MODOS_TENS = ["Convencional", "Burst"];
+    const MODOS_FES_RUSSA = ["Sincronizado", "Recíproco"];
 
-    const PARAMS = ["MODE", "F", "T", "RISE", "ON", "DECAY", "OFF", "TIMER"];
+    const MENU_ITEMS = [
+      { key: "TIMER",    label: "Timer",       unit: "min" },
+      { key: "CORRENTE", label: "Corrente",    unit: "" },
+      { key: "MODO",     label: "Modo",        unit: "" },
+      { key: "VIF",      label: "VIF",         unit: "" },
+      { key: "FREQ",     label: "Frequencia",  unit: "Hz" },
+      { key: "PULSO",    label: "Pulso",       unit: "us" },
+      { key: "RISE",     label: "Rise",        unit: "s" },
+      { key: "ON",       label: "On",          unit: "s" },
+      { key: "DECAY",    label: "Decay",       unit: "s" },
+      { key: "OFF",      label: "Off",         unit: "s" },
+      { key: "EST",      label: "Est. Manual", unit: "" }
+    ];
 
     const state = {
       running: false,
-      modeIdx: 0,
-      paramIdx: 0,
-      prog: 0,
-      f: 100,
-      t: 100,
+      menuIdx: 0,
+      correnteIdx: 0,
+      modoIdx: 0,
+      vif: false,
+      freq: 100,
+      pulso: 100,
       rise: 0,
       on: 0,
       decay: 0,
       off: 0,
+      prog: 0,
+      timerMin: 20,
       timerSec: 20 * 60,
       ch: [0, 0, 0, 0],
       cycleTime: 0
     };
 
     const CASES = [
-      { modeIdx: 0, f: 100, t: 100, rise: 0, on: 0, decay: 0, off: 0, timer: 20, label: "Caso 1: TENS Analgesia Aguda" },
-      { modeIdx: 2, f: 4,   t: 250, rise: 0, on: 0, decay: 0, off: 0, timer: 30, label: "Caso 2: TENS Endorfinas" },
-      { modeIdx: 4, f: 50,  t: 200, rise: 2, on: 8, decay: 2, off: 12, timer: 15, label: "Caso 3: Corrente Russa LCA" }
+      {
+        correnteIdx: 0, modoIdx: 0, vif: false, freq: 100, pulso: 100,
+        rise: 0, on: 0, decay: 0, off: 0, timerMin: 20,
+        label: "Caso 1: TENS Convencional"
+      },
+      {
+        correnteIdx: 0, modoIdx: 1, vif: false, freq: 4, pulso: 250,
+        rise: 0, on: 0, decay: 0, off: 0, timerMin: 30,
+        label: "Caso 2: TENS Burst"
+      },
+      {
+        correnteIdx: 2, modoIdx: 0, vif: false, freq: 50, pulso: 200,
+        rise: 2, on: 8, decay: 2, off: 12, timerMin: 15,
+        label: "Caso 3: Corrente Russa"
+      }
     ];
 
     const HOTSPOTS = [
-      { id: "SEL_UP",     x: 13.0, y: 46.2, w: 6.5, h: 5.2, label: "SELECT ▲",     act: () => stepParam(-1) },
-      { id: "SEL_DN",     x: 13.0, y: 55.2, w: 6.5, h: 5.2, label: "SELECT ▼",     act: () => stepParam(1) },
-      { id: "SET_UP",     x: 23.0, y: 46.2, w: 6.5, h: 5.2, label: "SET +",        act: () => adjustParam(1) },
-      { id: "SET_DN",     x: 23.0, y: 55.2, w: 6.5, h: 5.2, label: "SET -",        act: () => adjustParam(-1) },
+      { id: "SEL_UP",     x: 13.0, y: 46.2, w: 6.5, h: 5.2, label: "SELECT ▲",     act: () => moveMenu(-1) },
+      { id: "SEL_DN",     x: 13.0, y: 55.2, w: 6.5, h: 5.2, label: "SELECT ▼",     act: () => moveMenu(1) },
+      { id: "SET_UP",     x: 23.0, y: 46.2, w: 6.5, h: 5.2, label: "SET +",        act: () => changeParam(1) },
+      { id: "SET_DN",     x: 23.0, y: 55.2, w: 6.5, h: 5.2, label: "SET -",        act: () => changeParam(-1) },
       { id: "PROG_MENU",  x: 32.5, y: 46.5, w: 8.5, h: 4.5, label: "PROG / MENU",  act: () => cycleProg() },
       { id: "START_STOP", x: 32.5, y: 55.8, w: 8.5, h: 4.5, label: "START / STOP", act: () => toggleRun() },
 
-      { id: "CH1_UP",     x: 49.0, y: 50.0, w: 5.5, h: 4.5, label: "CH1 +", act: () => changeCh(0, 1) },
-      { id: "CH1_DN",     x: 49.0, y: 55.5, w: 5.5, h: 4.5, label: "CH1 -", act: () => changeCh(0, -1) },
+      { id: "CH1_UP",     x: 48.8, y: 49.6, w: 5.8, h: 4.8, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
+      { id: "CH1_DN",     x: 48.8, y: 55.4, w: 5.8, h: 4.8, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
 
-      { id: "CH2_UP",     x: 59.0, y: 50.0, w: 5.5, h: 4.5, label: "CH2 +", act: () => changeCh(1, 1) },
-      { id: "CH2_DN",     x: 59.0, y: 55.5, w: 5.5, h: 4.5, label: "CH2 -", act: () => changeCh(1, -1) },
+      { id: "CH2_UP",     x: 58.8, y: 49.6, w: 5.8, h: 4.8, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
+      { id: "CH2_DN",     x: 58.8, y: 55.4, w: 5.8, h: 4.8, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
 
-      { id: "CH3_UP",     x: 69.2, y: 50.0, w: 5.5, h: 4.5, label: "CH3 +", act: () => changeCh(2, 1) },
-      { id: "CH3_DN",     x: 69.2, y: 55.5, w: 5.5, h: 4.5, label: "CH3 -", act: () => changeCh(2, -1) },
+      { id: "CH3_UP",     x: 69.0, y: 49.6, w: 5.8, h: 4.8, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
+      { id: "CH3_DN",     x: 69.0, y: 55.4, w: 5.8, h: 4.8, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
 
-      { id: "CH4_UP",     x: 79.5, y: 50.0, w: 5.5, h: 4.5, label: "CH4 +", act: () => changeCh(3, 1) },
-      { id: "CH4_DN",     x: 79.5, y: 55.5, w: 5.5, h: 4.5, label: "CH4 -", act: () => changeCh(3, -1) }
+      { id: "CH4_UP",     x: 79.3, y: 49.6, w: 5.8, h: 4.8, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
+      { id: "CH4_DN",     x: 79.3, y: 55.4, w: 5.8, h: 4.8, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
     ];
 
     const stage = document.getElementById("deviceStage");
@@ -515,19 +576,15 @@
         clearInterval(holdInterval);
       };
 
-      const fireOnce = () => {
-        h.act();
-      };
-
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
         e.stopPropagation();
         handledByPointer = true;
         btn.classList.add("pressed");
-        fireOnce();
+        h.act();
         if (h.id.startsWith("CH") || h.id.startsWith("SET_") || h.id.startsWith("SEL_")) {
           holdTimeout = setTimeout(() => {
-            holdInterval = setInterval(fireOnce, 110);
+            holdInterval = setInterval(() => h.act(), 110);
           }, 400);
         }
       });
@@ -547,65 +604,136 @@
         e.preventDefault();
         e.stopPropagation();
         if (handledByPointer) return;
-        fireOnce();
+        h.act();
       });
 
       stage.appendChild(btn);
     });
 
-    function stepParam(dir) {
-      state.paramIdx = (state.paramIdx + dir + PARAMS.length) % PARAMS.length;
-      showToast("Parâmetro: " + PARAMS[state.paramIdx]);
+    function getParamRawValue(key) {
+      const corr = CORRENTES[state.correnteIdx];
+      if (key === "TIMER") {
+        return state.running ? formatClock(state.timerSec) : String(state.timerMin);
+      }
+      if (key === "CORRENTE") return corr;
+      if (key === "MODO") {
+        return corr === "TENS" ? MODOS_TENS[state.modoIdx] : MODOS_FES_RUSSA[state.modoIdx];
+      }
+      if (key === "VIF") return state.vif ? "ON" : "OFF";
+      if (key === "FREQ") return `${state.freq}`;
+      if (key === "PULSO") return corr === "RUSSA" ? "2500" : `${state.pulso}`;
+      if (key === "RISE") return `${state.rise}`;
+      if (key === "ON") return `${state.on}`;
+      if (key === "DECAY") return `${state.decay}`;
+      if (key === "OFF") return `${state.off}`;
+      if (key === "EST") return state.prog === 0 ? "Ativo" : `P0${state.prog}`;
+      return "";
+    }
+
+    function moveMenu(dir) {
+      state.menuIdx = (state.menuIdx + dir + MENU_ITEMS.length) % MENU_ITEMS.length;
+      const item = MENU_ITEMS[state.menuIdx];
+      const u = item.unit ? ` ${item.unit}` : "";
+      showToast(`${item.label}: ${getParamRawValue(item.key)}${u}`);
       renderLCD();
     }
 
-    function adjustParam(dir) {
-      const p = PARAMS[state.paramIdx];
-      state.prog = 0;
-      if (p === "MODE") {
-        state.modeIdx = (state.modeIdx + dir + MODES.length) % MODES.length;
-        const m = MODES[state.modeIdx];
-        state.f = m.f; state.t = m.t;
-        state.rise = m.rise; state.on = m.on; state.decay = m.decay; state.off = m.off;
-        state.timerSec = m.timer * 60;
-      } else if (p === "F") {
-        state.f = Math.max(1, Math.min(200, state.f + dir * (state.f >= 20 ? 5 : 1)));
-      } else if (p === "T") {
-        state.t = Math.max(50, Math.min(500, state.t + dir * 10));
-      } else if (p === "RISE") {
-        state.rise = Math.max(0, Math.min(10, state.rise + dir));
-      } else if (p === "ON") {
-        state.on = Math.max(0, Math.min(60, state.on + dir));
-      } else if (p === "DECAY") {
-        state.decay = Math.max(0, Math.min(10, state.decay + dir));
-      } else if (p === "OFF") {
-        state.off = Math.max(0, Math.min(60, state.off + dir));
-      } else if (p === "TIMER") {
-        const mins = Math.max(1, Math.min(60, Math.round(state.timerSec / 60) + dir));
-        state.timerSec = mins * 60;
+    function applyCorrenteDefaults(corrIdx) {
+      if (corrIdx === 0) {
+        state.modoIdx = 0;
+        state.vif = false;
+        state.freq = 100;
+        state.pulso = 100;
+        state.rise = 0; state.on = 0; state.decay = 0; state.off = 0;
+        state.timerMin = 20;
+      } else if (corrIdx === 1) {
+        state.modoIdx = 0;
+        state.vif = false;
+        state.freq = 50;
+        state.pulso = 250;
+        state.rise = 2; state.on = 6; state.decay = 2; state.off = 10;
+        state.timerMin = 20;
+      } else {
+        state.modoIdx = 0;
+        state.vif = false;
+        state.freq = 50;
+        state.pulso = 200;
+        state.rise = 2; state.on = 8; state.decay = 2; state.off = 12;
+        state.timerMin = 15;
       }
+      state.timerSec = state.timerMin * 60;
+    }
+
+    function changeParam(dir) {
+      const key = MENU_ITEMS[state.menuIdx].key;
+      state.prog = 0;
+
+      if (key === "CORRENTE") {
+        state.correnteIdx = (state.correnteIdx + dir + CORRENTES.length) % CORRENTES.length;
+        applyCorrenteDefaults(state.correnteIdx);
+      } else if (key === "MODO") {
+        state.modoIdx = (state.modoIdx + dir + 2) % 2;
+        if (CORRENTES[state.correnteIdx] === "TENS") {
+          if (state.modoIdx === 1) {
+            state.freq = 4;
+            state.pulso = 250;
+          } else {
+            state.freq = 100;
+            state.pulso = 100;
+          }
+        }
+      } else if (key === "VIF") {
+        state.vif = !state.vif;
+      } else if (key === "FREQ") {
+        const step = state.freq >= 20 ? 5 : 1;
+        state.freq = Math.max(1, Math.min(200, state.freq + dir * step));
+      } else if (key === "PULSO") {
+        state.pulso = Math.max(50, Math.min(500, state.pulso + dir * 10));
+      } else if (key === "RISE") {
+        state.rise = Math.max(0, Math.min(10, state.rise + dir));
+      } else if (key === "ON") {
+        state.on = Math.max(0, Math.min(60, state.on + dir));
+      } else if (key === "DECAY") {
+        state.decay = Math.max(0, Math.min(10, state.decay + dir));
+      } else if (key === "OFF") {
+        state.off = Math.max(0, Math.min(60, state.off + dir));
+      } else if (key === "EST") {
+        cycleProg();
+        return;
+      } else if (key === "TIMER") {
+        state.timerMin = Math.max(1, Math.min(60, state.timerMin + dir));
+        state.timerSec = state.timerMin * 60;
+      }
+
+      const item = MENU_ITEMS[state.menuIdx];
+      const u = item.unit ? ` ${item.unit}` : "";
+      showToast(`${item.label}: ${getParamRawValue(item.key)}${u}`);
       renderLCD();
     }
 
     function cycleProg() {
       state.prog = (state.prog + 1) % 6;
       if (state.prog === 0) {
-        showToast("Modo Manual");
+        showToast("Est. manual");
       } else {
-        const preset = MODES[(state.prog - 1) % MODES.length];
-        state.modeIdx = (state.prog - 1) % MODES.length;
-        state.f = preset.f; state.t = preset.t;
-        state.rise = preset.rise; state.on = preset.on; state.decay = preset.decay; state.off = preset.off;
-        state.timerSec = preset.timer * 60;
-        showToast("Protocolo P0" + state.prog);
+        const c = CASES[(state.prog - 1) % CASES.length];
+        state.correnteIdx = c.correnteIdx;
+        state.modoIdx = c.modoIdx;
+        state.vif = c.vif;
+        state.freq = c.freq;
+        state.pulso = c.pulso;
+        state.rise = c.rise; state.on = c.on; state.decay = c.decay; state.off = c.off;
+        state.timerMin = c.timerMin;
+        state.timerSec = c.timerMin * 60;
+        showToast(`Protocolo P0${state.prog}`);
       }
       renderLCD();
     }
 
-    function changeCh(idx, dir) {
-      const nextVal = Math.max(0, Math.min(120, state.ch[idx] + dir));
-      state.ch[idx] = nextVal;
-      showToast(`CH${idx + 1}: ${nextVal} mA`);
+    function changeIntensity(channelIndex, delta) {
+      const updated = Math.max(0, Math.min(120, state.ch[channelIndex] + delta));
+      state.ch[channelIndex] = updated;
+      showToast(`CH${channelIndex + 1}: ${updated} mA`);
       renderLCD();
     }
 
@@ -616,13 +744,13 @@
         state.ch = [0, 0, 0, 0];
         showToast("STOP — Saídas zeradas");
       } else {
-        if (state.timerSec <= 0) state.timerSec = 20 * 60;
+        if (state.timerSec <= 0) state.timerSec = state.timerMin * 60;
         showToast("START — Estimulação ativa");
       }
       renderLCD();
     }
 
-    function formatTime(sec) {
+    function formatClock(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, "0");
       const s = String(sec % 60).padStart(2, "0");
       return `${m}:${s}`;
@@ -643,7 +771,7 @@
     }
 
     function getPhaseName() {
-      if (!state.running) return "STOP";
+      if (!state.running) return "";
       const total = state.rise + state.on + state.decay + state.off;
       if (total <= 0) return "CONT";
       const pos = state.cycleTime % total;
@@ -654,33 +782,27 @@
     }
 
     function renderLCD() {
-      const m = MODES[state.modeIdx];
-      const sel = PARAMS[state.paramIdx];
+      const currentItem = MENU_ITEMS[state.menuIdx];
+      const nextItem = MENU_ITEMS[(state.menuIdx + 1) % MENU_ITEMS.length];
 
-      const modeStr = sel === "MODE"
-        ? `<span class="lcd-blink">*${m.id} ${m.sub}</span>`
-        : `*${m.id} ${m.sub}`;
-      const timerStr = sel === "TIMER"
-        ? `<span class="lcd-blink">${formatTime(state.timerSec)}</span>`
-        : formatTime(state.timerSec);
+      document.getElementById("lcdTopLeft").textContent =
+        state.prog === 0 ? "*Est.manual" : `*Prog. P0${state.prog}`;
+      document.getElementById("lcdTopRight").textContent =
+        state.running && currentItem.key === "TIMER" ? "t-rem" : currentItem.unit;
 
-      document.getElementById("lcdMode").innerHTML = modeStr;
-      document.getElementById("lcdTimer").innerHTML = timerStr;
+      document.getElementById("lcdSelName").textContent = `►${currentItem.label}`;
+      document.getElementById("lcdSelVal").textContent = getParamRawValue(currentItem.key);
 
-      const fStr = sel === "F" ? `<span class="lcd-blink">F:${state.f}Hz</span>` : `F:${state.f}Hz`;
-      const tStr = sel === "T" ? `<span class="lcd-blink">T:${state.t}us</span>` : `T:${state.t}us`;
-      const progStr = state.prog === 0 ? "MAN" : `P0${state.prog}`;
-      document.getElementById("lcdParamStack").innerHTML = `${fStr} ${tStr} ${progStr}`;
+      document.getElementById("lcdNextName").textContent = nextItem.label;
+      document.getElementById("lcdRunTag").textContent = state.running
+        ? `${getPhaseName()} ${formatClock(state.timerSec)}`
+        : "";
 
-      const rStr = sel === "RISE" ? `<span class="lcd-blink">R:${state.rise}</span>` : `R:${state.rise}`;
-      const onStr = sel === "ON" ? `<span class="lcd-blink">ON:${state.on}</span>` : `ON:${state.on}`;
-      const dStr = sel === "DECAY" ? `<span class="lcd-blink">D:${state.decay}</span>` : `D:${state.decay}`;
-      const offStr = sel === "OFF" ? `<span class="lcd-blink">OF:${state.off}</span>` : `OF:${state.off}`;
-      document.getElementById("lcdCycleStack").innerHTML = `${rStr} ${onStr} ${dStr} ${offStr} ${getPhaseName()}`;
-
-      const c = state.ch.map(v => String(v).padStart(2, "0"));
-      document.getElementById("lcdCh12").textContent = `ch1:${c[0]} ch2:${c[1]}`;
-      document.getElementById("lcdCh34").textContent = `ch3:${c[2]} ch4:${c[3]}`;
+      const fCh = (v) => String(v).padStart(3, " ");
+      document.getElementById("lcdCh1").textContent = `ch1:${fCh(state.ch[0])}`;
+      document.getElementById("lcdCh3").textContent = `ch3:${fCh(state.ch[2])}`;
+      document.getElementById("lcdCh2").textContent = `ch2:${fCh(state.ch[1])}`;
+      document.getElementById("lcdCh4").textContent = `ch4:${fCh(state.ch[3])}`;
 
       const badge = document.getElementById("statusBadge");
       badge.textContent = state.running ? "EMITINDO" : "STOP";
@@ -730,7 +852,8 @@
       }
 
       const env = getEnvelopeFactor();
-      const freqScale = Math.max(1, state.f / 25);
+      const vifMod = state.vif ? (0.75 + 0.25 * Math.sin(wavePhase * 0.25)) : 1;
+      const freqScale = Math.max(1, (state.freq * vifMod) / 25);
       wavePhase += 0.08 * freqScale;
 
       state.ch.forEach((amp, idx) => {
@@ -744,7 +867,7 @@
           if (state.running && amp > 0 && env > 0) {
             const p = ((x * 0.04 * freqScale + wavePhase + idx) % (Math.PI * 2));
             const pulse = p < 1.1 ? 1 : (p < 2.2 ? -1 : 0);
-            const height = (amp / 120) * 24 * env;
+            const height = (amp / 120) * 24 * env * vifMod;
             y = baseY - pulse * height;
           }
           if (x === 0) ctx.moveTo(x, y);
@@ -780,11 +903,16 @@
       btn.addEventListener("click", () => {
         const c = CASES[Number(btn.dataset.case)];
         state.running = false;
+        state.prog = 0;
         state.ch = [0, 0, 0, 0];
-        state.modeIdx = c.modeIdx;
-        state.f = c.f; state.t = c.t;
+        state.correnteIdx = c.correnteIdx;
+        state.modoIdx = c.modoIdx;
+        state.vif = c.vif;
+        state.freq = c.freq;
+        state.pulso = c.pulso;
         state.rise = c.rise; state.on = c.on; state.decay = c.decay; state.off = c.off;
-        state.timerSec = c.timer * 60;
+        state.timerMin = c.timerMin;
+        state.timerSec = c.timerMin * 60;
         renderLCD();
         showToast(c.label + " carregado");
       });

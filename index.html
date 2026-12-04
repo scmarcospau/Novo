@@ -11,7 +11,7 @@
       --ink: #102038;
       --muted: #5b6b82;
       --lcd-fg: #e8f4ff;
-      --lcd-dim: #7fb2ff;
+      --lcd-dim: #9ec5ff;
       --accent: #0f62fe;
       --border: #d7e0ec;
     }
@@ -93,11 +93,11 @@
     .device-stage {
       position: relative;
       width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #ffffff;
+      aspect-ratio: 3 / 4;
+      background: #d8d5ce;
       border-radius: 18px;
       overflow: hidden;
-      box-shadow: 0 10px 28px rgba(15, 35, 65, 0.10);
+      box-shadow: 0 10px 28px rgba(15, 35, 65, 0.12);
       border: 1px solid var(--border);
       user-select: none;
     }
@@ -109,24 +109,23 @@
       height: 100%;
       object-fit: cover;
       pointer-events: none;
-      filter: contrast(1.04) saturate(1.04);
     }
 
     .lcd-overlay {
       position: absolute;
-      left: 42.6%;
-      top: 25.4%;
-      width: 21.6%;
-      height: 8.6%;
-      background: linear-gradient(180deg, #0a3585 0%, #062259 100%);
+      left: 32.0%;
+      top: 24.4%;
+      width: 35.8%;
+      height: 15.1%;
+      background: linear-gradient(180deg, #2758b8 0%, #1d469c 100%);
       border-radius: 3px;
-      padding: 3px 5px;
+      padding: 4px 6px;
       color: var(--lcd-fg);
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 8px rgba(0, 0, 0, 0.55);
+      box-shadow: inset 0 0 10px rgba(8, 20, 56, 0.55);
       pointer-events: none;
       overflow: hidden;
     }
@@ -135,52 +134,46 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7px, 1.9vw, 10px);
-      line-height: 1.05;
+      font-size: clamp(8.5px, 2.3vw, 12px);
+      line-height: 1.08;
       font-weight: 700;
       white-space: nowrap;
     }
 
     .lcd-row.sub {
       color: var(--lcd-dim);
-      font-size: clamp(6.5px, 1.65vw, 9px);
+      font-size: clamp(7.5px, 2.0vw, 10.5px);
     }
 
     .lcd-blink {
-      background: rgba(255, 255, 255, 0.22);
-      padding: 0 2px;
+      background: rgba(255, 255, 255, 0.25);
+      padding: 0 3px;
       border-radius: 2px;
     }
 
-    .ch-leds {
+    .power-led {
       position: absolute;
-      left: 51.8%;
-      top: 35.1%;
-      width: 24.5%;
-      height: 2.2%;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      pointer-events: none;
-    }
-
-    .led-dot {
-      justify-self: center;
-      width: 7px;
-      height: 7px;
+      left: 44.6%;
+      top: 95.3%;
+      width: 1.8%;
+      height: 1.35%;
       border-radius: 50%;
-      background: rgba(16, 185, 129, 0.18);
-      transition: all .15s ease;
+      background: #4ade80;
+      box-shadow: 0 0 6px #22c55e;
+      pointer-events: none;
+      transition: all 0.2s ease;
     }
-    .led-dot.on {
-      background: #10b981;
-      box-shadow: 0 0 8px #10b981, 0 0 14px #34d399;
+    .power-led.emitting {
+      background: #bbf7d0;
+      box-shadow: 0 0 10px #22c55e, 0 0 18px #4ade80;
+      transform: scale(1.15);
     }
 
     .hot {
       position: absolute;
       background: transparent;
       border: none;
-      border-radius: 8px;
+      border-radius: 10px;
       cursor: pointer;
       padding: 0;
       outline: none;
@@ -189,24 +182,24 @@
 
     .hot:active,
     .hot.pressed {
-      background: rgba(255, 255, 255, 0.22);
-      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.75);
+      background: rgba(255, 255, 255, 0.24);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
       transform: scale(0.95);
     }
 
     .calibrate .hot {
-      background: rgba(15, 98, 254, 0.18);
+      background: rgba(15, 98, 254, 0.22);
       border: 1.5px dashed #0f62fe;
     }
 
     .toast {
       position: absolute;
-      bottom: 10px;
+      bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(16, 32, 56, 0.88);
+      background: rgba(16, 32, 56, 0.90);
       color: #fff;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 600;
       padding: 5px 12px;
       border-radius: 999px;
@@ -342,34 +335,28 @@
 
   <div class="stage-wrap">
     <div id="deviceStage" class="device-stage">
-      <img class="panel-img" src="[https://raw.githubusercontent.com/scmarcospau/Novo/principal/painel.jpg](https://raw.githubusercontent.com/scmarcospau/Novo/principal/painel.jpg)" alt="Painel Frontal Neurodyn II" />
+      <img class="panel-img" src="https://raw.githubusercontent.com/scmarcospau/Novo/principal/painel2.jpg" alt="Painel Frontal Neurodyn II" />
 
       <div class="lcd-overlay" id="lcdScreen">
         <div class="lcd-row">
-          <span id="lcdMode">TENS CONV</span>
-          <span id="lcdTimer">20:00</span>
+          <span id="lcdMode">*TENS CONV</span>
+          <span id="lcdTimer">20 min</span>
         </div>
         <div class="lcd-row sub">
           <span id="lcdParam1">F:100Hz T:100us</span>
           <span id="lcdProg">MANUAL</span>
         </div>
         <div class="lcd-row sub">
-          <span id="lcdParam2">R:0s ON:0s OFF:0s</span>
-          <span id="lcdPhase">PRONTO</span>
+          <span id="lcdParam2">R:0 ON:0 OF:0</span>
+          <span id="lcdPhase">STOP</span>
         </div>
         <div class="lcd-row">
-          <span id="lcdCh12">1:00mA 2:00mA</span>
-          <span id="lcdCh34">3:00mA 4:00mA</span>
+          <span id="lcdCh12">ch1: 00 ch3: 00</span>
+          <span id="lcdCh34">ch2: 00 ch4: 00</span>
         </div>
       </div>
 
-      <div class="ch-leds">
-        <span class="led-dot" id="led1"></span>
-        <span class="led-dot" id="led2"></span>
-        <span class="led-dot" id="led3"></span>
-        <span class="led-dot" id="led4"></span>
-      </div>
-
+      <span class="power-led" id="powerLed"></span>
       <div id="toast" class="toast"></div>
     </div>
   </div>
@@ -385,7 +372,7 @@
       <div id="tab-scope" class="tab-pane active">
         <div class="scope-head">
           <span>Forma de onda bifásica simétrica (mA)</span>
-          <span id="scopeInfo">0 mA ativos</span>
+          <span id="scopeInfo">0 canal(is) ativo(s)</span>
         </div>
         <div class="ch-pills">
           <div class="ch-pill" style="color:#d97706">CH1: <span id="pill1">0</span> mA</div>
@@ -469,24 +456,24 @@
     ];
 
     const HOTSPOTS = [
-      { id: "SEL_UP",   x: 29.5, y: 34.5, w: 5.5, h: 3.8, label: "SELECT ▲", act: () => stepParam(-1) },
-      { id: "SEL_DN",   x: 29.5, y: 39.2, w: 5.5, h: 3.8, label: "SELECT ▼", act: () => stepParam(1) },
-      { id: "SET_UP",   x: 36.2, y: 34.5, w: 5.5, h: 3.8, label: "SET +",    act: () => adjustParam(1) },
-      { id: "SET_DN",   x: 36.2, y: 39.2, w: 5.5, h: 3.8, label: "SET -",    act: () => adjustParam(-1) },
-      { id: "START_STOP",x: 42.5,y: 34.5, w: 6.2, h: 3.8, label: "START / STOP", act: () => toggleRun() },
-      { id: "PROG_MENU", x: 42.5,y: 39.2, w: 6.2, h: 3.8, label: "PROG / MENU",  act: () => cycleProg() },
+      { id: "SEL_UP",     x: 13.0, y: 46.2, w: 6.5, h: 5.2, label: "SELECT ▲",     act: () => stepParam(-1) },
+      { id: "SEL_DN",     x: 13.0, y: 55.2, w: 6.5, h: 5.2, label: "SELECT ▼",     act: () => stepParam(1) },
+      { id: "SET_UP",     x: 23.0, y: 46.2, w: 6.5, h: 5.2, label: "SET +",        act: () => adjustParam(1) },
+      { id: "SET_DN",     x: 23.0, y: 55.2, w: 6.5, h: 5.2, label: "SET -",        act: () => adjustParam(-1) },
+      { id: "PROG_MENU",  x: 32.5, y: 46.5, w: 8.5, h: 4.5, label: "PROG / MENU",  act: () => cycleProg() },
+      { id: "START_STOP", x: 32.5, y: 55.8, w: 8.5, h: 4.5, label: "START / STOP", act: () => toggleRun() },
 
-      { id: "CH1_UP",   x: 51.8, y: 36.8, w: 4.8, h: 2.8, label: "CH1 +", act: () => changeCh(0, 1) },
-      { id: "CH1_DN",   x: 51.8, y: 39.8, w: 4.8, h: 2.8, label: "CH1 -", act: () => changeCh(0, -1) },
+      { id: "CH1_UP",     x: 49.0, y: 50.0, w: 5.5, h: 4.5, label: "CH1 +", act: () => changeCh(0, 1) },
+      { id: "CH1_DN",     x: 49.0, y: 55.5, w: 5.5, h: 4.5, label: "CH1 -", act: () => changeCh(0, -1) },
 
-      { id: "CH2_UP",   x: 58.1, y: 36.8, w: 4.8, h: 2.8, label: "CH2 +", act: () => changeCh(1, 1) },
-      { id: "CH2_DN",   x: 58.1, y: 39.8, w: 4.8, h: 2.8, label: "CH2 -", act: () => changeCh(1, -1) },
+      { id: "CH2_UP",     x: 59.0, y: 50.0, w: 5.5, h: 4.5, label: "CH2 +", act: () => changeCh(1, 1) },
+      { id: "CH2_DN",     x: 59.0, y: 55.5, w: 5.5, h: 4.5, label: "CH2 -", act: () => changeCh(1, -1) },
 
-      { id: "CH3_UP",   x: 64.4, y: 36.8, w: 4.8, h: 2.8, label: "CH3 +", act: () => changeCh(2, 1) },
-      { id: "CH3_DN",   x: 64.4, y: 39.8, w: 4.8, h: 2.8, label: "CH3 -", act: () => changeCh(2, -1) },
+      { id: "CH3_UP",     x: 69.2, y: 50.0, w: 5.5, h: 4.5, label: "CH3 +", act: () => changeCh(2, 1) },
+      { id: "CH3_DN",     x: 69.2, y: 55.5, w: 5.5, h: 4.5, label: "CH3 -", act: () => changeCh(2, -1) },
 
-      { id: "CH4_UP",   x: 70.7, y: 36.8, w: 4.8, h: 2.8, label: "CH4 +", act: () => changeCh(3, 1) },
-      { id: "CH4_DN",   x: 70.7, y: 39.8, w: 4.8, h: 2.8, label: "CH4 -", act: () => changeCh(3, -1) }
+      { id: "CH4_UP",     x: 79.5, y: 50.0, w: 5.5, h: 4.5, label: "CH4 +", act: () => changeCh(3, 1) },
+      { id: "CH4_DN",     x: 79.5, y: 55.5, w: 5.5, h: 4.5, label: "CH4 -", act: () => changeCh(3, -1) }
     ];
 
     const stage = document.getElementById("deviceStage");
@@ -638,6 +625,135 @@
       const sel = PARAMS[state.paramIdx];
 
       document.getElementById("lcdMode").innerHTML =
-        sel === "MODE" ? `<span class="lcd-blink">${m.id} ${m.sub}</span>` : `${m.id} ${m.sub}`;
+        sel === "MODE" ? `<span class="lcd-blink">*${m.id} ${m.sub}</span>` : `*${m.id} ${m.sub}`;
       document.getElementById("lcdTimer").innerHTML =
-   
+        sel === "TIMER" ? `<span class="lcd-blink">${formatTime(state.timerSec)}</span>` : formatTime(state.timerSec);
+
+      const fTxt = sel === "F" ? `<span class="lcd-blink">F:${state.f}Hz</span>` : `F:${state.f}Hz`;
+      const tTxt = sel === "T" ? `<span class="lcd-blink">T:${state.t}us</span>` : `T:${state.t}us`;
+      document.getElementById("lcdParam1").innerHTML = `${fTxt} ${tTxt}`;
+      document.getElementById("lcdProg").textContent = state.prog === 0 ? "MANUAL" : `P0${state.prog}`;
+
+      const rTxt = sel === "RISE" ? `<span class="lcd-blink">R:${state.rise}</span>` : `R:${state.rise}`;
+      const onTxt = sel === "ON" ? `<span class="lcd-blink">ON:${state.on}</span>` : `ON:${state.on}`;
+      const offTxt = sel === "OFF" ? `<span class="lcd-blink">OF:${state.off}</span>` : `OF:${state.off}`;
+      document.getElementById("lcdParam2").innerHTML = `${rTxt} ${onTxt} ${offTxt}`;
+      document.getElementById("lcdPhase").textContent = getPhaseName();
+
+      const c = state.ch.map(v => String(v).padStart(2, "0"));
+      document.getElementById("lcdCh12").textContent = `ch1:${c[0]}  ch3:${c[2]}`;
+      document.getElementById("lcdCh34").textContent = `ch2:${c[1]}  ch4:${c[3]}`;
+
+      const badge = document.getElementById("statusBadge");
+      badge.textContent = state.running ? "EMITINDO" : "STOP";
+      badge.classList.toggle("running", state.running);
+
+      let activeCount = 0;
+      state.ch.forEach((val, i) => {
+        document.getElementById(`pill${i + 1}`).textContent = val;
+        if (state.running && val > 0) activeCount++;
+      });
+
+      document.getElementById("powerLed").classList.toggle("emitting", activeCount > 0);
+      document.getElementById("scopeInfo").textContent = `${activeCount} canal(is) ativo(s)`;
+    }
+
+    setInterval(() => {
+      if (!state.running) return;
+      state.cycleTime += 1;
+      if (state.timerSec > 0) {
+        state.timerSec -= 1;
+        if (state.timerSec === 0) {
+          state.running = false;
+          state.ch = [0, 0, 0, 0];
+          showToast("Tempo concluído!");
+        }
+      }
+      renderLCD();
+    }, 1000);
+
+    const canvas = document.getElementById("scopeCanvas");
+    const ctx = canvas.getContext("2d");
+    const CH_COLORS = ["#f59e0b", "#94a3b8", "#38bdf8", "#34d399"];
+    let wavePhase = 0;
+
+    function drawScope() {
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      ctx.lineWidth = 1;
+      for (let x = 0; x < w; x += 40) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += 36) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      const env = getEnvelopeFactor();
+      const freqScale = Math.max(1, state.f / 25);
+      wavePhase += 0.08 * freqScale;
+
+      state.ch.forEach((amp, idx) => {
+        const baseY = (h / 5) * (idx + 1);
+        ctx.strokeStyle = CH_COLORS[idx];
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+
+        for (let x = 0; x < w; x++) {
+          let y = baseY;
+          if (state.running && amp > 0 && env > 0) {
+            const p = ((x * 0.04 * freqScale + wavePhase + idx) % (Math.PI * 2));
+            const pulse = p < 1.1 ? 1 : (p < 2.2 ? -1 : 0);
+            const height = (amp / 120) * 24 * env;
+            y = baseY - pulse * height;
+          }
+          if (x === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      requestAnimationFrame(drawScope);
+    }
+
+    document.getElementById("btnCalibrate").addEventListener("click", (e) => {
+      stage.classList.toggle("calibrate");
+      e.target.classList.toggle("active");
+    });
+
+    document.getElementById("btnReset").addEventListener("click", () => {
+      state.ch = [0, 0, 0, 0];
+      showToast("Intensidades zeradas");
+      renderLCD();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    document.querySelectorAll(".btn-apply").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const c = CASES[Number(btn.dataset.case)];
+        state.running = false;
+        state.ch = [0, 0, 0, 0];
+        state.modeIdx = c.modeIdx;
+        state.f = c.f; state.t = c.t;
+        state.rise = c.rise; state.on = c.on; state.decay = c.decay; state.off = c.off;
+        state.timerSec = c.timer * 60;
+        renderLCD();
+        showToast(c.label + " carregado");
+      });
+    });
+
+    renderLCD();
+    drawScope();
+  </script>
+</body>
+</html>

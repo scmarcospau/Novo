@@ -528,26 +528,26 @@
       }
     ];
 
-    /* Coordenadas ajustadas para assentar sobre cada botão no painel2.jpg */
+    /* Coordenadas intermédias ajustadas sobre os botões do painel2.jpg */
     const HOTSPOTS = [
-      { id: "SEL_UP",     x: 13.0, y: 51.8, w: 6.6, h: 5.0, label: "SELECT ▲",     act: () => moveMenu(-1) },
-      { id: "SEL_DN",     x: 13.0, y: 61.5, w: 6.6, h: 5.0, label: "SELECT ▼",     act: () => moveMenu(1) },
-      { id: "SET_UP",     x: 23.0, y: 51.8, w: 6.6, h: 5.0, label: "SET +",        act: () => changeParam(1) },
-      { id: "SET_DN",     x: 23.0, y: 61.5, w: 6.6, h: 5.0, label: "SET -",        act: () => changeParam(-1) },
-      { id: "PROG_MENU",  x: 32.5, y: 52.0, w: 8.6, h: 4.4, label: "PROG / MENU",  act: () => cycleProg() },
-      { id: "START_STOP", x: 32.5, y: 62.2, w: 8.6, h: 4.4, label: "START / STOP", act: () => toggleRun() },
+      { id: "SEL_UP",     x: 13.0, y: 49.0, w: 6.6, h: 5.0, label: "SELECT ▲",     act: () => moveMenu(-1) },
+      { id: "SEL_DN",     x: 13.0, y: 58.4, w: 6.6, h: 5.0, label: "SELECT ▼",     act: () => moveMenu(1) },
+      { id: "SET_UP",     x: 23.0, y: 49.0, w: 6.6, h: 5.0, label: "SET +",        act: () => changeParam(1) },
+      { id: "SET_DN",     x: 23.0, y: 58.4, w: 6.6, h: 5.0, label: "SET -",        act: () => changeParam(-1) },
+      { id: "PROG_MENU",  x: 32.5, y: 49.2, w: 8.6, h: 4.4, label: "PROG / MENU",  act: () => cycleProg() },
+      { id: "START_STOP", x: 32.5, y: 59.0, w: 8.6, h: 4.4, label: "START / STOP", act: () => toggleRun() },
 
-      { id: "CH1_UP",     x: 48.8, y: 54.6, w: 5.8, h: 4.5, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
-      { id: "CH1_DN",     x: 48.8, y: 62.6, w: 5.8, h: 4.5, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
+      { id: "CH1_UP",     x: 48.8, y: 52.0, w: 5.8, h: 4.5, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
+      { id: "CH1_DN",     x: 48.8, y: 59.0, w: 5.8, h: 4.5, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
 
-      { id: "CH2_UP",     x: 58.8, y: 54.6, w: 5.8, h: 4.5, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
-      { id: "CH2_DN",     x: 58.8, y: 62.6, w: 5.8, h: 4.5, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
+      { id: "CH2_UP",     x: 58.8, y: 52.0, w: 5.8, h: 4.5, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
+      { id: "CH2_DN",     x: 58.8, y: 59.0, w: 5.8, h: 4.5, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
 
-      { id: "CH3_UP",     x: 69.0, y: 54.6, w: 5.8, h: 4.5, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
-      { id: "CH3_DN",     x: 69.0, y: 62.6, w: 5.8, h: 4.5, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
+      { id: "CH3_UP",     x: 69.0, y: 52.0, w: 5.8, h: 4.5, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
+      { id: "CH3_DN",     x: 69.0, y: 59.0, w: 5.8, h: 4.5, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
 
-      { id: "CH4_UP",     x: 79.3, y: 54.6, w: 5.8, h: 4.5, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
-      { id: "CH4_DN",     x: 79.3, y: 62.6, w: 5.8, h: 4.5, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
+      { id: "CH4_UP",     x: 79.3, y: 52.0, w: 5.8, h: 4.5, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
+      { id: "CH4_DN",     x: 79.3, y: 59.0, w: 5.8, h: 4.5, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
     ];
 
     const stage = document.getElementById("deviceStage");

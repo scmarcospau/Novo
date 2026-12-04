@@ -111,7 +111,7 @@
       pointer-events: none;
     }
 
-    /* Visor LCD ampliado sobre o display azul do aparelho */
+    /* Visor LCD sobre a área azul do painel */
     .lcd-overlay {
       position: absolute;
       left: 30.8%;
@@ -135,10 +135,11 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.2px, 1.75vw, 9.6px);
-      line-height: 1.05;
+      font-size: clamp(6.8px, 1.65vw, 9.0px);
+      line-height: 1.04;
       font-weight: 700;
       white-space: nowrap;
+      color: var(--lcd-dim);
       padding-right: 4px;
     }
 
@@ -162,12 +163,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.0px, 1.7vw, 9.2px);
+      font-size: clamp(6.8px, 1.65vw, 9.0px);
       line-height: 1.04;
       font-weight: 700;
       white-space: nowrap;
       color: var(--lcd-dim);
-      padding-left: 8px;
+      padding-right: 4px;
     }
 
     .lcd-r4 {
@@ -381,16 +382,16 @@
 
       <div class="lcd-overlay" id="lcdScreen">
         <div class="lcd-r1">
-          <span id="lcdTopLeft">*Est.manual</span>
-          <span id="lcdTopRight">min</span>
+          <span id="lcdPrevName">*Modo</span>
+          <span id="lcdPrevVal">Conv</span>
         </div>
         <div class="lcd-r2">
-          <span id="lcdSelName">►Timer</span>
-          <span id="lcdSelVal" class="lcd-r2-val">20</span>
+          <span id="lcdSelName">►VIF</span>
+          <span id="lcdSelVal" class="lcd-r2-val">Off</span>
         </div>
         <div class="lcd-r3">
-          <span id="lcdNextName">Corrente</span>
-          <span id="lcdRunTag"></span>
+          <span id="lcdNextName">•Frequencia</span>
+          <span id="lcdNextVal">100 Hz</span>
         </div>
         <div class="lcd-r4">Intensidade (mA)</div>
         <div class="lcd-r5">
@@ -492,7 +493,7 @@
 
     const state = {
       running: false,
-      menuIdx: 0,
+      menuIdx: 3,
       correnteIdx: 0,
       modoIdx: 0,
       vif: false,
@@ -527,25 +528,26 @@
       }
     ];
 
+    /* Coordenadas ajustadas para assentar sobre cada botão no painel2.jpg */
     const HOTSPOTS = [
-      { id: "SEL_UP",     x: 13.0, y: 46.2, w: 6.5, h: 5.2, label: "SELECT ▲",     act: () => moveMenu(-1) },
-      { id: "SEL_DN",     x: 13.0, y: 55.2, w: 6.5, h: 5.2, label: "SELECT ▼",     act: () => moveMenu(1) },
-      { id: "SET_UP",     x: 23.0, y: 46.2, w: 6.5, h: 5.2, label: "SET +",        act: () => changeParam(1) },
-      { id: "SET_DN",     x: 23.0, y: 55.2, w: 6.5, h: 5.2, label: "SET -",        act: () => changeParam(-1) },
-      { id: "PROG_MENU",  x: 32.5, y: 46.5, w: 8.5, h: 4.5, label: "PROG / MENU",  act: () => cycleProg() },
-      { id: "START_STOP", x: 32.5, y: 55.8, w: 8.5, h: 4.5, label: "START / STOP", act: () => toggleRun() },
+      { id: "SEL_UP",     x: 13.0, y: 51.8, w: 6.6, h: 5.0, label: "SELECT ▲",     act: () => moveMenu(-1) },
+      { id: "SEL_DN",     x: 13.0, y: 61.5, w: 6.6, h: 5.0, label: "SELECT ▼",     act: () => moveMenu(1) },
+      { id: "SET_UP",     x: 23.0, y: 51.8, w: 6.6, h: 5.0, label: "SET +",        act: () => changeParam(1) },
+      { id: "SET_DN",     x: 23.0, y: 61.5, w: 6.6, h: 5.0, label: "SET -",        act: () => changeParam(-1) },
+      { id: "PROG_MENU",  x: 32.5, y: 52.0, w: 8.6, h: 4.4, label: "PROG / MENU",  act: () => cycleProg() },
+      { id: "START_STOP", x: 32.5, y: 62.2, w: 8.6, h: 4.4, label: "START / STOP", act: () => toggleRun() },
 
-      { id: "CH1_UP",     x: 48.8, y: 49.6, w: 5.8, h: 4.8, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
-      { id: "CH1_DN",     x: 48.8, y: 55.4, w: 5.8, h: 4.8, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
+      { id: "CH1_UP",     x: 48.8, y: 54.6, w: 5.8, h: 4.5, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
+      { id: "CH1_DN",     x: 48.8, y: 62.6, w: 5.8, h: 4.5, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
 
-      { id: "CH2_UP",     x: 58.8, y: 49.6, w: 5.8, h: 4.8, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
-      { id: "CH2_DN",     x: 58.8, y: 55.4, w: 5.8, h: 4.8, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
+      { id: "CH2_UP",     x: 58.8, y: 54.6, w: 5.8, h: 4.5, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
+      { id: "CH2_DN",     x: 58.8, y: 62.6, w: 5.8, h: 4.5, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
 
-      { id: "CH3_UP",     x: 69.0, y: 49.6, w: 5.8, h: 4.8, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
-      { id: "CH3_DN",     x: 69.0, y: 55.4, w: 5.8, h: 4.8, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
+      { id: "CH3_UP",     x: 69.0, y: 54.6, w: 5.8, h: 4.5, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
+      { id: "CH3_DN",     x: 69.0, y: 62.6, w: 5.8, h: 4.5, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
 
-      { id: "CH4_UP",     x: 79.3, y: 49.6, w: 5.8, h: 4.8, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
-      { id: "CH4_DN",     x: 79.3, y: 55.4, w: 5.8, h: 4.8, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
+      { id: "CH4_UP",     x: 79.3, y: 54.6, w: 5.8, h: 4.5, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
+      { id: "CH4_DN",     x: 79.3, y: 62.6, w: 5.8, h: 4.5, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
     ];
 
     const stage = document.getElementById("deviceStage");
@@ -641,15 +643,19 @@
       if (key === "ON") return hasRampSupport() ? `${state.on}` : "--";
       if (key === "DECAY") return hasRampSupport() ? `${state.decay}` : "--";
       if (key === "OFF") return hasRampSupport() ? `${state.off}` : "--";
-      if (key === "EST") return state.prog === 0 ? "Ativo" : `P0${state.prog}`;
+      if (key === "EST") return state.prog === 0 ? "Manual" : `P0${state.prog}`;
       return "";
+    }
+
+    function getParamWithUnit(item) {
+      const val = getParamRawValue(item.key);
+      return item.unit ? `${val} ${item.unit}` : val;
     }
 
     function moveMenu(dir) {
       state.menuIdx = (state.menuIdx + dir + MENU_ITEMS.length) % MENU_ITEMS.length;
       const item = MENU_ITEMS[state.menuIdx];
-      const u = item.unit ? ` ${item.unit}` : "";
-      showToast(`${item.label}: ${getParamRawValue(item.key)}${u}`);
+      showToast(`${item.label}: ${getParamWithUnit(item)}`);
       renderLCD();
     }
 
@@ -732,8 +738,7 @@
       }
 
       const item = MENU_ITEMS[state.menuIdx];
-      const u = item.unit ? ` ${item.unit}` : "";
-      showToast(`${item.label}: ${getParamRawValue(item.key)}${u}`);
+      showToast(`${item.label}: ${getParamWithUnit(item)}`);
       renderLCD();
     }
 
@@ -826,21 +831,21 @@
     }
 
     function renderLCD() {
-      const currentItem = MENU_ITEMS[state.menuIdx];
+      const prevItem = MENU_ITEMS[(state.menuIdx - 1 + MENU_ITEMS.length) % MENU_ITEMS.length];
+      const currItem = MENU_ITEMS[state.menuIdx];
       const nextItem = MENU_ITEMS[(state.menuIdx + 1) % MENU_ITEMS.length];
 
-      document.getElementById("lcdTopLeft").textContent =
-        state.prog === 0 ? "*Est.manual" : `*Prog. P0${state.prog}`;
-      document.getElementById("lcdTopRight").textContent =
-        state.running && currentItem.key === "TIMER" ? "t-rem" : currentItem.unit;
+      const prefix = state.prog === 0 ? "*" : `*P0${state.prog} `;
+      document.getElementById("lcdPrevName").textContent = `${prefix}${prevItem.label}`;
+      document.getElementById("lcdPrevVal").textContent = getParamRawValue(prevItem.key);
 
-      document.getElementById("lcdSelName").textContent = `►${currentItem.label}`;
-      document.getElementById("lcdSelVal").textContent = getParamRawValue(currentItem.key);
+      document.getElementById("lcdSelName").textContent = `►${currItem.label}`;
+      document.getElementById("lcdSelVal").textContent = getParamWithUnit(currItem);
 
-      document.getElementById("lcdNextName").textContent = nextItem.label;
-      document.getElementById("lcdRunTag").textContent = state.running
-        ? `${getPhaseName()} ${formatClock(state.timerSec)}`
-        : (state.vif ? "VIF:On" : "");
+      document.getElementById("lcdNextName").textContent = `•${nextItem.label}`;
+      document.getElementById("lcdNextVal").textContent = state.running
+        ? formatClock(state.timerSec)
+        : getParamWithUnit(nextItem);
 
       const fCh = (v) => String(v).padStart(3, " ");
       document.getElementById("lcdCh1").textContent = `ch1:${fCh(state.ch[0])}`;
@@ -849,7 +854,7 @@
       document.getElementById("lcdCh4").textContent = `ch4:${fCh(state.ch[3])}`;
 
       const badge = document.getElementById("statusBadge");
-      badge.textContent = state.running ? "EMITINDO" : "STOP";
+      badge.textContent = state.running ? `EMITINDO ${getPhaseName()}` : "STOP";
       badge.classList.toggle("running", state.running);
 
       let activeCount = 0;

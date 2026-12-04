@@ -10,8 +10,8 @@
       --card: #ffffff;
       --ink: #102038;
       --muted: #5b6b82;
-      --lcd-fg: #e8f4ff;
-      --lcd-dim: #9ec5ff;
+      --lcd-fg: #f1f8ff;
+      --lcd-dim: #bcd8ff;
       --accent: #0f62fe;
       --border: #d7e0ec;
     }
@@ -111,61 +111,71 @@
       pointer-events: none;
     }
 
+    /* Visor LCD sobre a tela azul do aparelho, com leitura empilhada */
     .lcd-overlay {
       position: absolute;
-      left: 32.0%;
-      top: 24.4%;
-      width: 35.8%;
-      height: 15.1%;
-      background: linear-gradient(180deg, #2758b8 0%, #1d469c 100%);
+      left: 32.1%;
+      top: 24.5%;
+      width: 35.6%;
+      height: 14.8%;
+      background: linear-gradient(180deg, #2758b8 0%, #173b85 100%);
       border-radius: 3px;
-      padding: 4px 6px;
+      padding: 3px 5px;
       color: var(--lcd-fg);
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 10px rgba(8, 20, 56, 0.55);
+      box-shadow: inset 0 0 8px rgba(6, 16, 46, 0.7);
       pointer-events: none;
       overflow: hidden;
     }
 
-    .lcd-row {
+    .lcd-line {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(8.5px, 2.3vw, 12px);
-      line-height: 1.08;
+      font-size: clamp(6.8px, 1.72vw, 9.2px);
+      line-height: 1.04;
       font-weight: 700;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .lcd-row.sub {
+    .lcd-line.param-stack {
+      justify-content: flex-start;
       color: var(--lcd-dim);
-      font-size: clamp(7.5px, 2.0vw, 10.5px);
+      font-size: clamp(6.4px, 1.58vw, 8.6px);
+    }
+
+    .lcd-line.ch-stack {
+      justify-content: space-between;
+      font-size: clamp(6.6px, 1.65vw, 9px);
     }
 
     .lcd-blink {
-      background: rgba(255, 255, 255, 0.25);
-      padding: 0 3px;
+      background: rgba(255, 255, 255, 0.28);
+      padding: 0 2px;
       border-radius: 2px;
     }
 
+    /* LED principal alinhado ao ponto verde na base do aparelho */
     .power-led {
       position: absolute;
-      left: 44.6%;
-      top: 95.3%;
-      width: 1.8%;
-      height: 1.35%;
+      left: 44.3%;
+      top: 96.4%;
+      width: 1.5%;
+      height: 1.1%;
       border-radius: 50%;
       background: #4ade80;
-      box-shadow: 0 0 6px #22c55e;
+      box-shadow: 0 0 5px #22c55e;
       pointer-events: none;
       transition: all 0.2s ease;
     }
     .power-led.emitting {
-      background: #bbf7d0;
-      box-shadow: 0 0 10px #22c55e, 0 0 18px #4ade80;
+      background: #dcfce7;
+      box-shadow: 0 0 10px #22c55e, 0 0 16px #4ade80;
       transform: scale(1.15);
     }
 
@@ -177,18 +187,20 @@
       cursor: pointer;
       padding: 0;
       outline: none;
+      z-index: 4;
+      touch-action: manipulation;
       transition: transform 0.08s ease, background-color 0.12s ease;
     }
 
     .hot:active,
     .hot.pressed {
-      background: rgba(255, 255, 255, 0.24);
-      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.8);
+      background: rgba(255, 255, 255, 0.26);
+      box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
       transform: scale(0.95);
     }
 
     .calibrate .hot {
-      background: rgba(15, 98, 254, 0.22);
+      background: rgba(15, 98, 254, 0.24);
       border: 1.5px dashed #0f62fe;
     }
 
@@ -197,7 +209,7 @@
       bottom: 12px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(16, 32, 56, 0.90);
+      background: rgba(16, 32, 56, 0.92);
       color: #fff;
       font-size: 11.5px;
       font-weight: 600;
@@ -338,21 +350,19 @@
       <img class="panel-img" src="./painel2.jpg" alt="Painel Frontal Neurodyn II" />
 
       <div class="lcd-overlay" id="lcdScreen">
-        <div class="lcd-row">
+        <div class="lcd-line">
           <span id="lcdMode">*TENS CONV</span>
-          <span id="lcdTimer">20 min</span>
+          <span id="lcdTimer">20:00</span>
         </div>
-        <div class="lcd-row sub">
-          <span id="lcdParam1">F:100Hz T:100us</span>
-          <span id="lcdProg">MANUAL</span>
+        <div class="lcd-line param-stack">
+          <span id="lcdParamStack">F:100Hz | T:100us | MAN</span>
         </div>
-        <div class="lcd-row sub">
-          <span id="lcdParam2">R:0 ON:0 OF:0</span>
-          <span id="lcdPhase">STOP</span>
+        <div class="lcd-line param-stack">
+          <span id="lcdCycleStack">R:0 ON:0 DES:0 OFF:0 | STOP</span>
         </div>
-        <div class="lcd-row">
-          <span id="lcdCh12">ch1: 00 ch3: 00</span>
-          <span id="lcdCh34">ch2: 00 ch4: 00</span>
+        <div class="lcd-line ch-stack">
+          <span id="lcdCh12">ch1:00 ch2:00</span>
+          <span id="lcdCh34">ch3:00 ch4:00</span>
         </div>
       </div>
 
@@ -489,6 +499,7 @@
 
     HOTSPOTS.forEach(h => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "hot";
       btn.style.left = h.x + "%";
       btn.style.top = h.y + "%";
@@ -498,33 +509,47 @@
 
       let holdTimeout = null;
       let holdInterval = null;
+      let triggeredByPointer = false;
 
-      const startPress = (e) => {
-        e.preventDefault();
-        btn.classList.add("pressed");
-        h.act();
-        holdTimeout = setTimeout(() => {
-          holdInterval = setInterval(() => h.act(), 90);
-        }, 380);
-      };
-
-      const endPress = () => {
-        btn.classList.remove("pressed");
+      const clearHold = () => {
         clearTimeout(holdTimeout);
         clearInterval(holdInterval);
       };
 
-      btn.addEventListener("pointerdown", startPress);
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        triggeredByPointer = true;
+        btn.classList.add("pressed");
+        h.act();
+        if (h.id !== "START_STOP" && h.id !== "PROG_MENU") {
+          holdTimeout = setTimeout(() => {
+            holdInterval = setInterval(() => h.act(), 95);
+          }, 380);
+        }
+      });
+
+      const endPress = () => {
+        btn.classList.remove("pressed");
+        clearHold();
+        setTimeout(() => { triggeredByPointer = false; }, 120);
+      };
+
       btn.addEventListener("pointerup", endPress);
       btn.addEventListener("pointerleave", endPress);
       btn.addEventListener("pointercancel", endPress);
+
+      btn.addEventListener("click", (e) => {
+        if (triggeredByPointer) return;
+        e.preventDefault();
+        h.act();
+      });
 
       stage.appendChild(btn);
     });
 
     function stepParam(dir) {
       state.paramIdx = (state.paramIdx + dir + PARAMS.length) % PARAMS.length;
-      showToast("Selecionado: " + PARAMS[state.paramIdx]);
+      showToast("Parâmetro: " + PARAMS[state.paramIdx]);
       renderLCD();
     }
 
@@ -566,7 +591,7 @@
         state.f = preset.f; state.t = preset.t;
         state.rise = preset.rise; state.on = preset.on; state.decay = preset.decay; state.off = preset.off;
         state.timerSec = preset.timer * 60;
-        showToast("Protocolo P0" + state.prog + " carregado");
+        showToast("Protocolo P0" + state.prog);
       }
       renderLCD();
     }
@@ -584,7 +609,8 @@
         state.ch = [0, 0, 0, 0];
         showToast("STOP — Saídas zeradas");
       } else {
-        showToast("START — Estimulação iniciada");
+        if (state.timerSec <= 0) state.timerSec = 20 * 60;
+        showToast("START — Estimulação ativa");
       }
       renderLCD();
     }
@@ -612,11 +638,11 @@
     function getPhaseName() {
       if (!state.running) return "STOP";
       const total = state.rise + state.on + state.decay + state.off;
-      if (total <= 0) return "CONTÍNUO";
+      if (total <= 0) return "CONT";
       const pos = state.cycleTime % total;
-      if (pos < state.rise) return "SUBIDA";
+      if (pos < state.rise) return "SUB";
       if (pos < state.rise + state.on) return "ON";
-      if (pos < state.rise + state.on + state.decay) return "DESCIDA";
+      if (pos < state.rise + state.on + state.decay) return "DES";
       return "OFF";
     }
 
@@ -624,25 +650,30 @@
       const m = MODES[state.modeIdx];
       const sel = PARAMS[state.paramIdx];
 
-      document.getElementById("lcdMode").innerHTML =
-        sel === "MODE" ? `<span class="lcd-blink">*${m.id} ${m.sub}</span>` : `*${m.id} ${m.sub}`;
-      document.getElementById("lcdTimer").innerHTML =
-        sel === "TIMER" ? `<span class="lcd-blink">${formatTime(state.timerSec)}</span>` : formatTime(state.timerSec);
+      const modeStr = sel === "MODE"
+        ? `<span class="lcd-blink">*${m.id} ${m.sub}</span>`
+        : `*${m.id} ${m.sub}`;
+      const timerStr = sel === "TIMER"
+        ? `<span class="lcd-blink">${formatTime(state.timerSec)}</span>`
+        : formatTime(state.timerSec);
 
-      const fTxt = sel === "F" ? `<span class="lcd-blink">F:${state.f}Hz</span>` : `F:${state.f}Hz`;
-      const tTxt = sel === "T" ? `<span class="lcd-blink">T:${state.t}us</span>` : `T:${state.t}us`;
-      document.getElementById("lcdParam1").innerHTML = `${fTxt} ${tTxt}`;
-      document.getElementById("lcdProg").textContent = state.prog === 0 ? "MANUAL" : `P0${state.prog}`;
+      document.getElementById("lcdMode").innerHTML = modeStr;
+      document.getElementById("lcdTimer").innerHTML = timerStr;
 
-      const rTxt = sel === "RISE" ? `<span class="lcd-blink">R:${state.rise}</span>` : `R:${state.rise}`;
-      const onTxt = sel === "ON" ? `<span class="lcd-blink">ON:${state.on}</span>` : `ON:${state.on}`;
-      const offTxt = sel === "OFF" ? `<span class="lcd-blink">OF:${state.off}</span>` : `OF:${state.off}`;
-      document.getElementById("lcdParam2").innerHTML = `${rTxt} ${onTxt} ${offTxt}`;
-      document.getElementById("lcdPhase").textContent = getPhaseName();
+      const fStr = sel === "F" ? `<span class="lcd-blink">F:${state.f}Hz</span>` : `F:${state.f}Hz`;
+      const tStr = sel === "T" ? `<span class="lcd-blink">T:${state.t}us</span>` : `T:${state.t}us`;
+      const progStr = state.prog === 0 ? "MAN" : `P0${state.prog}`;
+      document.getElementById("lcdParamStack").innerHTML = `${fStr} ${tStr} ${progStr}`;
+
+      const rStr = sel === "RISE" ? `<span class="lcd-blink">R:${state.rise}</span>` : `R:${state.rise}`;
+      const onStr = sel === "ON" ? `<span class="lcd-blink">ON:${state.on}</span>` : `ON:${state.on}`;
+      const dStr = sel === "DECAY" ? `<span class="lcd-blink">D:${state.decay}</span>` : `D:${state.decay}`;
+      const offStr = sel === "OFF" ? `<span class="lcd-blink">OF:${state.off}</span>` : `OF:${state.off}`;
+      document.getElementById("lcdCycleStack").innerHTML = `${rStr} ${onStr} ${dStr} ${offStr} ${getPhaseName()}`;
 
       const c = state.ch.map(v => String(v).padStart(2, "0"));
-      document.getElementById("lcdCh12").textContent = `ch1:${c[0]}  ch3:${c[2]}`;
-      document.getElementById("lcdCh34").textContent = `ch2:${c[1]}  ch4:${c[3]}`;
+      document.getElementById("lcdCh12").textContent = `ch1:${c[0]} ch2:${c[1]}`;
+      document.getElementById("lcdCh34").textContent = `ch3:${c[2]} ch4:${c[3]}`;
 
       const badge = document.getElementById("statusBadge");
       badge.textContent = state.running ? "EMITINDO" : "STOP";
@@ -654,7 +685,7 @@
         if (state.running && val > 0) activeCount++;
       });
 
-      document.getElementById("powerLed").classList.toggle("emitting", activeCount > 0);
+      document.getElementById("powerLed").classList.toggle("emitting", state.running || activeCount > 0);
       document.getElementById("scopeInfo").textContent = `${activeCount} canal(is) ativo(s)`;
     }
 

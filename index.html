@@ -111,22 +111,22 @@
       pointer-events: none;
     }
 
-    /* Visor LCD sobre a área azul do painel */
+    /* Visor LCD ampliado para maior legibilidade */
     .lcd-overlay {
       position: absolute;
-      left: 30.8%;
-      top: 23.3%;
-      width: 38.4%;
-      height: 17.3%;
+      left: 29.6%;
+      top: 22.4%;
+      width: 40.8%;
+      height: 19.0%;
       background: linear-gradient(180deg, #2557bd 0%, #163a88 100%);
-      border-radius: 4px;
-      padding: 4px 7px;
+      border-radius: 5px;
+      padding: 5px 8px;
       color: var(--lcd-fg);
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 9px rgba(5, 14, 42, 0.7);
+      box-shadow: inset 0 0 10px rgba(5, 14, 42, 0.75);
       pointer-events: none;
       overflow: hidden;
     }
@@ -135,8 +135,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(6.8px, 1.65vw, 9.0px);
-      line-height: 1.04;
+      font-size: clamp(7.6px, 1.9vw, 10.2px);
+      line-height: 1.05;
       font-weight: 700;
       white-space: nowrap;
       color: var(--lcd-dim);
@@ -147,7 +147,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.8px, 1.9vw, 10.4px);
+      font-size: clamp(8.8px, 2.2vw, 11.8px);
       line-height: 1.06;
       font-weight: 700;
       white-space: nowrap;
@@ -155,7 +155,7 @@
     }
 
     .lcd-r2-val {
-      font-size: clamp(8.2px, 2.05vw, 11.2px);
+      font-size: clamp(9.2px, 2.35vw, 12.6px);
       padding-right: 4px;
     }
 
@@ -163,8 +163,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(6.8px, 1.65vw, 9.0px);
-      line-height: 1.04;
+      font-size: clamp(7.6px, 1.9vw, 10.2px);
+      line-height: 1.05;
       font-weight: 700;
       white-space: nowrap;
       color: var(--lcd-dim);
@@ -173,7 +173,7 @@
 
     .lcd-r4 {
       text-align: center;
-      font-size: clamp(6.6px, 1.6vw, 8.8px);
+      font-size: clamp(7.4px, 1.8vw, 9.8px);
       line-height: 1.04;
       font-weight: 700;
       color: var(--lcd-dim);
@@ -184,7 +184,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.6px, 1.85vw, 10.2px);
+      font-size: clamp(8.6px, 2.15vw, 11.6px);
       line-height: 1.06;
       font-weight: 700;
       white-space: nowrap;
@@ -528,7 +528,6 @@
       }
     ];
 
-    /* Coordenadas intermédias ajustadas sobre os botões do painel2.jpg */
     const HOTSPOTS = [
       { id: "SEL_UP",     x: 13.0, y: 49.0, w: 6.6, h: 5.0, label: "SELECT ▲",     act: () => moveMenu(-1) },
       { id: "SEL_DN",     x: 13.0, y: 58.4, w: 6.6, h: 5.0, label: "SELECT ▼",     act: () => moveMenu(1) },

@@ -111,7 +111,7 @@
       pointer-events: none;
     }
 
-    /* Visor LCD ampliado para ocupar toda a área azul da tela */
+    /* Visor LCD ampliado sobre o display azul do aparelho */
     .lcd-overlay {
       position: absolute;
       left: 30.8%;
@@ -154,7 +154,7 @@
     }
 
     .lcd-r2-val {
-      font-size: clamp(8.4px, 2.1vw, 11.4px);
+      font-size: clamp(8.2px, 2.05vw, 11.2px);
       padding-right: 4px;
     }
 
@@ -488,6 +488,8 @@
       { key: "EST",      label: "Est. Manual", unit: "" }
     ];
 
+    const VIF_LOCKED_HZ = 247;
+
     const state = {
       running: false,
       menuIdx: 0,
@@ -554,7 +556,7 @@
       toastEl.textContent = msg;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1300);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1400);
     }
 
     HOTSPOTS.forEach(h => {
@@ -610,6 +612,19 @@
       stage.appendChild(btn);
     });
 
+    function hasRampSupport() {
+      return state.correnteIdx === 1 || state.correnteIdx === 2;
+    }
+
+    function isFreqLockedByVif() {
+      return state.vif && state.correnteIdx !== 2;
+    }
+
+    function getDisplayedFreq() {
+      if (isFreqLockedByVif()) return VIF_LOCKED_HZ;
+      return state.freq;
+    }
+
     function getParamRawValue(key) {
       const corr = CORRENTES[state.correnteIdx];
       if (key === "TIMER") {
@@ -619,13 +634,13 @@
       if (key === "MODO") {
         return corr === "TENS" ? MODOS_TENS[state.modoIdx] : MODOS_FES_RUSSA[state.modoIdx];
       }
-      if (key === "VIF") return state.vif ? "ON" : "OFF";
-      if (key === "FREQ") return `${state.freq}`;
+      if (key === "VIF") return state.vif ? "On" : "Off";
+      if (key === "FREQ") return `${getDisplayedFreq()}`;
       if (key === "PULSO") return corr === "RUSSA" ? "2500" : `${state.pulso}`;
-      if (key === "RISE") return `${state.rise}`;
-      if (key === "ON") return `${state.on}`;
-      if (key === "DECAY") return `${state.decay}`;
-      if (key === "OFF") return `${state.off}`;
+      if (key === "RISE") return hasRampSupport() ? `${state.rise}` : "--";
+      if (key === "ON") return hasRampSupport() ? `${state.on}` : "--";
+      if (key === "DECAY") return hasRampSupport() ? `${state.decay}` : "--";
+      if (key === "OFF") return hasRampSupport() ? `${state.off}` : "--";
       if (key === "EST") return state.prog === 0 ? "Ativo" : `P0${state.prog}`;
       return "";
     }
@@ -685,18 +700,29 @@
       } else if (key === "VIF") {
         state.vif = !state.vif;
       } else if (key === "FREQ") {
-        const step = state.freq >= 20 ? 5 : 1;
-        state.freq = Math.max(1, Math.min(200, state.freq + dir * step));
+        if (isFreqLockedByVif()) {
+          showToast(`VIF On: Frequência bloqueada (${VIF_LOCKED_HZ} Hz)`);
+          renderLCD();
+          return;
+        }
+        const maxHz = state.correnteIdx === 2 ? 100 : 250;
+        const step = state.freq < 10 ? 1 : (dir > 0 && state.freq === 10 ? 1 : 5);
+        const rawNext = state.freq + dir * step;
+        state.freq = Math.max(0.5, Math.min(maxHz, Number(rawNext.toFixed(1))));
       } else if (key === "PULSO") {
         state.pulso = Math.max(50, Math.min(500, state.pulso + dir * 10));
       } else if (key === "RISE") {
-        state.rise = Math.max(0, Math.min(10, state.rise + dir));
+        if (!hasRampSupport()) { showToast("Rampa disponível em FES / RUSSA"); return; }
+        state.rise = Math.max(1, Math.min(20, state.rise + dir));
       } else if (key === "ON") {
-        state.on = Math.max(0, Math.min(60, state.on + dir));
+        if (!hasRampSupport()) { showToast("Tempo ON disponível em FES / RUSSA"); return; }
+        state.on = Math.max(1, Math.min(60, state.on + dir));
       } else if (key === "DECAY") {
-        state.decay = Math.max(0, Math.min(10, state.decay + dir));
+        if (!hasRampSupport()) { showToast("Rampa disponível em FES / RUSSA"); return; }
+        state.decay = Math.max(1, Math.min(20, state.decay + dir));
       } else if (key === "OFF") {
-        state.off = Math.max(0, Math.min(60, state.off + dir));
+        if (!hasRampSupport()) { showToast("Tempo OFF disponível em FES / RUSSA"); return; }
+        state.off = Math.max(1, Math.min(60, state.off + dir));
       } else if (key === "EST") {
         cycleProg();
         return;
@@ -756,10 +782,27 @@
       return `${m}:${s}`;
     }
 
-    function getEnvelopeFactor() {
+    function isReciprocalMode() {
+      return (state.correnteIdx === 1 || state.correnteIdx === 2) && state.modoIdx === 1;
+    }
+
+    function getEnvelopeFactor(channelIndex = 0) {
       if (!state.running) return 0;
+      if (!hasRampSupport()) return 1;
       const total = state.rise + state.on + state.decay + state.off;
       if (total <= 0) return 1;
+
+      if (isReciprocalMode()) {
+        const half = Math.max(1, Math.floor(total / 2));
+        const activeGroupA = (Math.floor(state.cycleTime / half) % 2) === 0;
+        const isGroupA = channelIndex === 0 || channelIndex === 2;
+        if (activeGroupA !== isGroupA) return 0;
+        const pos = state.cycleTime % half;
+        const ramp = Math.min(state.rise, Math.floor(half / 3));
+        if (ramp > 0 && pos < ramp) return pos / ramp;
+        return 1;
+      }
+
       const pos = state.cycleTime % total;
       if (pos < state.rise) return state.rise > 0 ? pos / state.rise : 1;
       if (pos < state.rise + state.on) return 1;
@@ -772,6 +815,7 @@
 
     function getPhaseName() {
       if (!state.running) return "";
+      if (!hasRampSupport()) return state.vif ? "VIF" : "CONT";
       const total = state.rise + state.on + state.decay + state.off;
       if (total <= 0) return "CONT";
       const pos = state.cycleTime % total;
@@ -796,7 +840,7 @@
       document.getElementById("lcdNextName").textContent = nextItem.label;
       document.getElementById("lcdRunTag").textContent = state.running
         ? `${getPhaseName()} ${formatClock(state.timerSec)}`
-        : "";
+        : (state.vif ? "VIF:On" : "");
 
       const fCh = (v) => String(v).padStart(3, " ");
       document.getElementById("lcdCh1").textContent = `ch1:${fCh(state.ch[0])}`;
@@ -851,13 +895,14 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      const env = getEnvelopeFactor();
-      const vifMod = state.vif ? (0.75 + 0.25 * Math.sin(wavePhase * 0.25)) : 1;
-      const freqScale = Math.max(1, (state.freq * vifMod) / 25);
+      const activeHz = getDisplayedFreq();
+      const vifAmpMod = state.vif && state.running ? (0.82 + 0.18 * Math.sin(wavePhase * 0.35)) : 1;
+      const freqScale = Math.max(1, activeHz / 25);
       wavePhase += 0.08 * freqScale;
 
       state.ch.forEach((amp, idx) => {
         const baseY = (h / 5) * (idx + 1);
+        const env = getEnvelopeFactor(idx);
         ctx.strokeStyle = CH_COLORS[idx];
         ctx.lineWidth = 2.2;
         ctx.beginPath();
@@ -867,7 +912,7 @@
           if (state.running && amp > 0 && env > 0) {
             const p = ((x * 0.04 * freqScale + wavePhase + idx) % (Math.PI * 2));
             const pulse = p < 1.1 ? 1 : (p < 2.2 ? -1 : 0);
-            const height = (amp / 120) * 24 * env * vifMod;
+            const height = (amp / 120) * 24 * env * vifAmpMod;
             y = baseY - pulse * height;
           }
           if (x === 0) ctx.moveTo(x, y);

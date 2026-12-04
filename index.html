@@ -10,8 +10,8 @@
       --card: #ffffff;
       --ink: #102038;
       --muted: #5b6b82;
-      --lcd-fg: #f1f8ff;
-      --lcd-dim: #bcd8ff;
+      --lcd-fg: #f2f8ff;
+      --lcd-dim: #c3dcff;
       --accent: #0f62fe;
       --border: #d7e0ec;
     }
@@ -111,22 +111,22 @@
       pointer-events: none;
     }
 
-    /* Visor LCD sobre a tela azul do aparelho, com leitura empilhada */
+    /* Display ampliado para ocupar o visor azul completo sem cortar nada */
     .lcd-overlay {
       position: absolute;
-      left: 32.1%;
-      top: 24.5%;
-      width: 35.6%;
-      height: 14.8%;
-      background: linear-gradient(180deg, #2758b8 0%, #173b85 100%);
+      left: 31.7%;
+      top: 24.1%;
+      width: 36.6%;
+      height: 15.8%;
+      background: linear-gradient(180deg, #2b5ec4 0%, #173b84 100%);
       border-radius: 3px;
-      padding: 3px 5px;
+      padding: 3.5px 5.5px;
       color: var(--lcd-fg);
       font-family: "Courier New", Courier, monospace;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 8px rgba(6, 16, 46, 0.7);
+      box-shadow: inset 0 0 8px rgba(5, 14, 42, 0.65);
       pointer-events: none;
       overflow: hidden;
     }
@@ -135,23 +135,22 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(6.8px, 1.72vw, 9.2px);
-      line-height: 1.04;
+      gap: 2px;
+      font-size: clamp(6.6px, 1.62vw, 8.8px);
+      line-height: 1.05;
       font-weight: 700;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
 
     .lcd-line.param-stack {
-      justify-content: flex-start;
+      justify-content: space-between;
       color: var(--lcd-dim);
-      font-size: clamp(6.4px, 1.58vw, 8.6px);
+      font-size: clamp(6.1px, 1.48vw, 8px);
     }
 
     .lcd-line.ch-stack {
       justify-content: space-between;
-      font-size: clamp(6.6px, 1.65vw, 9px);
+      font-size: clamp(6.3px, 1.54vw, 8.4px);
     }
 
     .lcd-blink {
@@ -355,10 +354,10 @@
           <span id="lcdTimer">20:00</span>
         </div>
         <div class="lcd-line param-stack">
-          <span id="lcdParamStack">F:100Hz | T:100us | MAN</span>
+          <span id="lcdParamStack">F:100Hz T:100us MAN</span>
         </div>
         <div class="lcd-line param-stack">
-          <span id="lcdCycleStack">R:0 ON:0 DES:0 OFF:0 | STOP</span>
+          <span id="lcdCycleStack">R:0 ON:0 D:0 OF:0 STOP</span>
         </div>
         <div class="lcd-line ch-stack">
           <span id="lcdCh12">ch1:00 ch2:00</span>
@@ -509,29 +508,35 @@
 
       let holdTimeout = null;
       let holdInterval = null;
-      let triggeredByPointer = false;
+      let handledByPointer = false;
 
       const clearHold = () => {
         clearTimeout(holdTimeout);
         clearInterval(holdInterval);
       };
 
+      const fireOnce = () => {
+        h.act();
+      };
+
       btn.addEventListener("pointerdown", (e) => {
         e.preventDefault();
-        triggeredByPointer = true;
+        e.stopPropagation();
+        handledByPointer = true;
         btn.classList.add("pressed");
-        h.act();
-        if (h.id !== "START_STOP" && h.id !== "PROG_MENU") {
+        fireOnce();
+        if (h.id.startsWith("CH") || h.id.startsWith("SET_") || h.id.startsWith("SEL_")) {
           holdTimeout = setTimeout(() => {
-            holdInterval = setInterval(() => h.act(), 95);
-          }, 380);
+            holdInterval = setInterval(fireOnce, 110);
+          }, 400);
         }
       });
 
-      const endPress = () => {
+      const endPress = (e) => {
+        if (e) e.stopPropagation();
         btn.classList.remove("pressed");
         clearHold();
-        setTimeout(() => { triggeredByPointer = false; }, 120);
+        setTimeout(() => { handledByPointer = false; }, 180);
       };
 
       btn.addEventListener("pointerup", endPress);
@@ -539,9 +544,10 @@
       btn.addEventListener("pointercancel", endPress);
 
       btn.addEventListener("click", (e) => {
-        if (triggeredByPointer) return;
         e.preventDefault();
-        h.act();
+        e.stopPropagation();
+        if (handledByPointer) return;
+        fireOnce();
       });
 
       stage.appendChild(btn);
@@ -597,8 +603,9 @@
     }
 
     function changeCh(idx, dir) {
-      state.ch[idx] = Math.max(0, Math.min(120, state.ch[idx] + dir));
-      showToast(`CH${idx + 1}: ${state.ch[idx]} mA`);
+      const nextVal = Math.max(0, Math.min(120, state.ch[idx] + dir));
+      state.ch[idx] = nextVal;
+      showToast(`CH${idx + 1}: ${nextVal} mA`);
       renderLCD();
     }
 

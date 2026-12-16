@@ -100,6 +100,7 @@
       box-shadow: 0 10px 28px rgba(15, 35, 65, 0.12);
       border: 1px solid var(--border);
       user-select: none;
+      -webkit-user-select: none;
     }
 
     .panel-img {
@@ -111,7 +112,7 @@
       pointer-events: none;
     }
 
-    /* Visor LCD ampliado ao máximo dentro da área superior do painel */
+    /* Visor LCD ampliado para leitura clara */
     .lcd-overlay {
       position: absolute;
       left: 26.8%;
@@ -129,6 +130,7 @@
       box-shadow: inset 0 0 12px rgba(5, 14, 42, 0.8);
       pointer-events: none;
       overflow: hidden;
+      z-index: 3;
     }
 
     .lcd-r1 {
@@ -203,6 +205,7 @@
       box-shadow: 0 0 5px #22c55e;
       pointer-events: none;
       transition: all 0.2s ease;
+      z-index: 3;
     }
     .power-led.emitting {
       background: #dcfce7;
@@ -218,8 +221,8 @@
       cursor: pointer;
       padding: 0;
       outline: none;
-      z-index: 6;
-      touch-action: manipulation;
+      z-index: 10;
+      touch-action: none;
       transition: transform 0.08s ease, background-color 0.12s ease;
     }
 
@@ -250,7 +253,7 @@
       opacity: 0;
       transition: opacity 0.18s ease;
       white-space: nowrap;
-      z-index: 10;
+      z-index: 20;
     }
     .toast.show { opacity: 1; }
 
@@ -572,42 +575,47 @@
 
       let holdTimeout = null;
       let holdInterval = null;
-      let didRepeat = false;
+      let pointerHandled = false;
 
       const clearHold = () => {
         clearTimeout(holdTimeout);
         clearInterval(holdInterval);
       };
 
-      btn.addEventListener("pointerdown", () => {
-        didRepeat = false;
+      const triggerOnce = () => {
+        h.act();
+      };
+
+      btn.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        pointerHandled = true;
         btn.classList.add("pressed");
+        triggerOnce();
+
         if (h.repeat) {
           holdTimeout = setTimeout(() => {
-            holdInterval = setInterval(() => {
-              didRepeat = true;
-              h.act();
-            }, 110);
+            holdInterval = setInterval(() => triggerOnce(), 120);
           }, 420);
         }
       });
 
-      const releasePress = () => {
+      const stopPress = (e) => {
+        if (e) e.stopPropagation();
         btn.classList.remove("pressed");
         clearHold();
+        setTimeout(() => { pointerHandled = false; }, 120);
       };
 
-      btn.addEventListener("pointerup", releasePress);
-      btn.addEventListener("pointerleave", releasePress);
-      btn.addEventListener("pointercancel", releasePress);
+      btn.addEventListener("pointerup", stopPress);
+      btn.addEventListener("pointercancel", stopPress);
+      btn.addEventListener("pointerleave", stopPress);
 
       btn.addEventListener("click", (e) => {
         e.preventDefault();
-        if (didRepeat) {
-          didRepeat = false;
-          return;
-        }
-        h.act();
+        e.stopPropagation();
+        if (pointerHandled) return;
+        triggerOnce();
       });
 
       stage.appendChild(btn);

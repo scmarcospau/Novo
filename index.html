@@ -111,13 +111,13 @@
       pointer-events: none;
     }
 
-    /* Visor LCD ampliado para maior legibilidade */
+    /* Visor LCD ampliado para maior destaque e leitura */
     .lcd-overlay {
       position: absolute;
-      left: 29.6%;
-      top: 22.4%;
-      width: 40.8%;
-      height: 19.0%;
+      left: 28.4%;
+      top: 21.6%;
+      width: 43.2%;
+      height: 20.6%;
       background: linear-gradient(180deg, #2557bd 0%, #163a88 100%);
       border-radius: 5px;
       padding: 5px 8px;
@@ -126,7 +126,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: inset 0 0 10px rgba(5, 14, 42, 0.75);
+      box-shadow: inset 0 0 11px rgba(5, 14, 42, 0.78);
       pointer-events: none;
       overflow: hidden;
     }
@@ -135,8 +135,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.6px, 1.9vw, 10.2px);
-      line-height: 1.05;
+      font-size: clamp(8.2px, 2.05vw, 11.2px);
+      line-height: 1.06;
       font-weight: 700;
       white-space: nowrap;
       color: var(--lcd-dim);
@@ -147,15 +147,15 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(8.8px, 2.2vw, 11.8px);
-      line-height: 1.06;
+      font-size: clamp(9.6px, 2.4vw, 13.0px);
+      line-height: 1.08;
       font-weight: 700;
       white-space: nowrap;
       color: #ffffff;
     }
 
     .lcd-r2-val {
-      font-size: clamp(9.2px, 2.35vw, 12.6px);
+      font-size: clamp(10.2px, 2.55vw, 13.8px);
       padding-right: 4px;
     }
 
@@ -163,8 +163,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(7.6px, 1.9vw, 10.2px);
-      line-height: 1.05;
+      font-size: clamp(8.2px, 2.05vw, 11.2px);
+      line-height: 1.06;
       font-weight: 700;
       white-space: nowrap;
       color: var(--lcd-dim);
@@ -173,8 +173,8 @@
 
     .lcd-r4 {
       text-align: center;
-      font-size: clamp(7.4px, 1.8vw, 9.8px);
-      line-height: 1.04;
+      font-size: clamp(7.8px, 1.95vw, 10.6px);
+      line-height: 1.05;
       font-weight: 700;
       color: var(--lcd-dim);
       white-space: nowrap;
@@ -184,8 +184,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: clamp(8.6px, 2.15vw, 11.6px);
-      line-height: 1.06;
+      font-size: clamp(9.4px, 2.35vw, 12.6px);
+      line-height: 1.08;
       font-weight: 700;
       white-space: nowrap;
       padding: 0 2px;
@@ -214,7 +214,7 @@
       position: absolute;
       background: transparent;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       cursor: pointer;
       padding: 0;
       outline: none;
@@ -225,7 +225,7 @@
 
     .hot:active,
     .hot.pressed {
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.28);
       box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.85);
       transform: scale(0.95);
     }
@@ -528,25 +528,26 @@
       }
     ];
 
+    /* Áreas de toque ampliadas e centralizadas sobre cada botão */
     const HOTSPOTS = [
-      { id: "SEL_UP",     x: 13.0, y: 49.0, w: 6.6, h: 5.0, label: "SELECT ▲",     act: () => moveMenu(-1) },
-      { id: "SEL_DN",     x: 13.0, y: 58.4, w: 6.6, h: 5.0, label: "SELECT ▼",     act: () => moveMenu(1) },
-      { id: "SET_UP",     x: 23.0, y: 49.0, w: 6.6, h: 5.0, label: "SET +",        act: () => changeParam(1) },
-      { id: "SET_DN",     x: 23.0, y: 58.4, w: 6.6, h: 5.0, label: "SET -",        act: () => changeParam(-1) },
-      { id: "PROG_MENU",  x: 32.5, y: 49.2, w: 8.6, h: 4.4, label: "PROG / MENU",  act: () => cycleProg() },
-      { id: "START_STOP", x: 32.5, y: 59.0, w: 8.6, h: 4.4, label: "START / STOP", act: () => toggleRun() },
+      { id: "SEL_UP",     x: 12.2, y: 48.3, w: 8.0, h: 6.2, label: "SELECT ▲",     act: () => moveMenu(-1) },
+      { id: "SEL_DN",     x: 12.2, y: 57.7, w: 8.0, h: 6.2, label: "SELECT ▼",     act: () => moveMenu(1) },
+      { id: "SET_UP",     x: 22.2, y: 48.3, w: 8.0, h: 6.2, label: "SET +",        act: () => changeParam(1) },
+      { id: "SET_DN",     x: 22.2, y: 57.7, w: 8.0, h: 6.2, label: "SET -",        act: () => changeParam(-1) },
+      { id: "PROG_MENU",  x: 31.8, y: 48.5, w: 10.0, h: 5.6, label: "PROG / MENU",  act: () => cycleProg() },
+      { id: "START_STOP", x: 31.8, y: 58.3, w: 10.0, h: 5.6, label: "START / STOP", act: () => toggleRun() },
 
-      { id: "CH1_UP",     x: 48.8, y: 52.0, w: 5.8, h: 4.5, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
-      { id: "CH1_DN",     x: 48.8, y: 59.0, w: 5.8, h: 4.5, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
+      { id: "CH1_UP",     x: 48.0, y: 51.4, w: 7.2, h: 5.6, label: "CH1 UP",   act: () => changeIntensity(0, 1) },
+      { id: "CH1_DN",     x: 48.0, y: 58.4, w: 7.2, h: 5.6, label: "CH1 DOWN", act: () => changeIntensity(0, -1) },
 
-      { id: "CH2_UP",     x: 58.8, y: 52.0, w: 5.8, h: 4.5, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
-      { id: "CH2_DN",     x: 58.8, y: 59.0, w: 5.8, h: 4.5, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
+      { id: "CH2_UP",     x: 58.0, y: 51.4, w: 7.2, h: 5.6, label: "CH2 UP",   act: () => changeIntensity(1, 1) },
+      { id: "CH2_DN",     x: 58.0, y: 58.4, w: 7.2, h: 5.6, label: "CH2 DOWN", act: () => changeIntensity(1, -1) },
 
-      { id: "CH3_UP",     x: 69.0, y: 52.0, w: 5.8, h: 4.5, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
-      { id: "CH3_DN",     x: 69.0, y: 59.0, w: 5.8, h: 4.5, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
+      { id: "CH3_UP",     x: 68.2, y: 51.4, w: 7.2, h: 5.6, label: "CH3 UP",   act: () => changeIntensity(2, 1) },
+      { id: "CH3_DN",     x: 68.2, y: 58.4, w: 7.2, h: 5.6, label: "CH3 DOWN", act: () => changeIntensity(2, -1) },
 
-      { id: "CH4_UP",     x: 79.3, y: 52.0, w: 5.8, h: 4.5, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
-      { id: "CH4_DN",     x: 79.3, y: 59.0, w: 5.8, h: 4.5, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
+      { id: "CH4_UP",     x: 78.5, y: 51.4, w: 7.2, h: 5.6, label: "CH4 UP",   act: () => changeIntensity(3, 1) },
+      { id: "CH4_DN",     x: 78.5, y: 58.4, w: 7.2, h: 5.6, label: "CH4 DOWN", act: () => changeIntensity(3, -1) }
     ];
 
     const stage = document.getElementById("deviceStage");
@@ -661,314 +662,4 @@
     function applyCorrenteDefaults(corrIdx) {
       if (corrIdx === 0) {
         state.modoIdx = 0;
-        state.vif = false;
-        state.freq = 100;
-        state.pulso = 100;
-        state.rise = 0; state.on = 0; state.decay = 0; state.off = 0;
-        state.timerMin = 20;
-      } else if (corrIdx === 1) {
-        state.modoIdx = 0;
-        state.vif = false;
-        state.freq = 50;
-        state.pulso = 250;
-        state.rise = 2; state.on = 6; state.decay = 2; state.off = 10;
-        state.timerMin = 20;
-      } else {
-        state.modoIdx = 0;
-        state.vif = false;
-        state.freq = 50;
-        state.pulso = 200;
-        state.rise = 2; state.on = 8; state.decay = 2; state.off = 12;
-        state.timerMin = 15;
-      }
-      state.timerSec = state.timerMin * 60;
-    }
-
-    function changeParam(dir) {
-      const key = MENU_ITEMS[state.menuIdx].key;
-      state.prog = 0;
-
-      if (key === "CORRENTE") {
-        state.correnteIdx = (state.correnteIdx + dir + CORRENTES.length) % CORRENTES.length;
-        applyCorrenteDefaults(state.correnteIdx);
-      } else if (key === "MODO") {
-        state.modoIdx = (state.modoIdx + dir + 2) % 2;
-        if (CORRENTES[state.correnteIdx] === "TENS") {
-          if (state.modoIdx === 1) {
-            state.freq = 4;
-            state.pulso = 250;
-          } else {
-            state.freq = 100;
-            state.pulso = 100;
-          }
-        }
-      } else if (key === "VIF") {
-        state.vif = !state.vif;
-      } else if (key === "FREQ") {
-        if (isFreqLockedByVif()) {
-          showToast(`VIF On: Frequência bloqueada (${VIF_LOCKED_HZ} Hz)`);
-          renderLCD();
-          return;
-        }
-        const maxHz = state.correnteIdx === 2 ? 100 : 250;
-        const step = state.freq < 10 ? 1 : (dir > 0 && state.freq === 10 ? 1 : 5);
-        const rawNext = state.freq + dir * step;
-        state.freq = Math.max(0.5, Math.min(maxHz, Number(rawNext.toFixed(1))));
-      } else if (key === "PULSO") {
-        state.pulso = Math.max(50, Math.min(500, state.pulso + dir * 10));
-      } else if (key === "RISE") {
-        if (!hasRampSupport()) { showToast("Rampa disponível em FES / RUSSA"); return; }
-        state.rise = Math.max(1, Math.min(20, state.rise + dir));
-      } else if (key === "ON") {
-        if (!hasRampSupport()) { showToast("Tempo ON disponível em FES / RUSSA"); return; }
-        state.on = Math.max(1, Math.min(60, state.on + dir));
-      } else if (key === "DECAY") {
-        if (!hasRampSupport()) { showToast("Rampa disponível em FES / RUSSA"); return; }
-        state.decay = Math.max(1, Math.min(20, state.decay + dir));
-      } else if (key === "OFF") {
-        if (!hasRampSupport()) { showToast("Tempo OFF disponível em FES / RUSSA"); return; }
-        state.off = Math.max(1, Math.min(60, state.off + dir));
-      } else if (key === "EST") {
-        cycleProg();
-        return;
-      } else if (key === "TIMER") {
-        state.timerMin = Math.max(1, Math.min(60, state.timerMin + dir));
-        state.timerSec = state.timerMin * 60;
-      }
-
-      const item = MENU_ITEMS[state.menuIdx];
-      showToast(`${item.label}: ${getParamWithUnit(item)}`);
-      renderLCD();
-    }
-
-    function cycleProg() {
-      state.prog = (state.prog + 1) % 6;
-      if (state.prog === 0) {
-        showToast("Est. manual");
-      } else {
-        const c = CASES[(state.prog - 1) % CASES.length];
-        state.correnteIdx = c.correnteIdx;
-        state.modoIdx = c.modoIdx;
-        state.vif = c.vif;
-        state.freq = c.freq;
-        state.pulso = c.pulso;
-        state.rise = c.rise; state.on = c.on; state.decay = c.decay; state.off = c.off;
-        state.timerMin = c.timerMin;
-        state.timerSec = c.timerMin * 60;
-        showToast(`Protocolo P0${state.prog}`);
-      }
-      renderLCD();
-    }
-
-    function changeIntensity(channelIndex, delta) {
-      const updated = Math.max(0, Math.min(120, state.ch[channelIndex] + delta));
-      state.ch[channelIndex] = updated;
-      showToast(`CH${channelIndex + 1}: ${updated} mA`);
-      renderLCD();
-    }
-
-    function toggleRun() {
-      state.running = !state.running;
-      state.cycleTime = 0;
-      if (!state.running) {
-        state.ch = [0, 0, 0, 0];
-        showToast("STOP — Saídas zeradas");
-      } else {
-        if (state.timerSec <= 0) state.timerSec = state.timerMin * 60;
-        showToast("START — Estimulação ativa");
-      }
-      renderLCD();
-    }
-
-    function formatClock(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, "0");
-      const s = String(sec % 60).padStart(2, "0");
-      return `${m}:${s}`;
-    }
-
-    function isReciprocalMode() {
-      return (state.correnteIdx === 1 || state.correnteIdx === 2) && state.modoIdx === 1;
-    }
-
-    function getEnvelopeFactor(channelIndex = 0) {
-      if (!state.running) return 0;
-      if (!hasRampSupport()) return 1;
-      const total = state.rise + state.on + state.decay + state.off;
-      if (total <= 0) return 1;
-
-      if (isReciprocalMode()) {
-        const half = Math.max(1, Math.floor(total / 2));
-        const activeGroupA = (Math.floor(state.cycleTime / half) % 2) === 0;
-        const isGroupA = channelIndex === 0 || channelIndex === 2;
-        if (activeGroupA !== isGroupA) return 0;
-        const pos = state.cycleTime % half;
-        const ramp = Math.min(state.rise, Math.floor(half / 3));
-        if (ramp > 0 && pos < ramp) return pos / ramp;
-        return 1;
-      }
-
-      const pos = state.cycleTime % total;
-      if (pos < state.rise) return state.rise > 0 ? pos / state.rise : 1;
-      if (pos < state.rise + state.on) return 1;
-      if (pos < state.rise + state.on + state.decay) {
-        const dPos = pos - (state.rise + state.on);
-        return state.decay > 0 ? 1 - dPos / state.decay : 0;
-      }
-      return 0;
-    }
-
-    function getPhaseName() {
-      if (!state.running) return "";
-      if (!hasRampSupport()) return state.vif ? "VIF" : "CONT";
-      const total = state.rise + state.on + state.decay + state.off;
-      if (total <= 0) return "CONT";
-      const pos = state.cycleTime % total;
-      if (pos < state.rise) return "SUB";
-      if (pos < state.rise + state.on) return "ON";
-      if (pos < state.rise + state.on + state.decay) return "DES";
-      return "OFF";
-    }
-
-    function renderLCD() {
-      const prevItem = MENU_ITEMS[(state.menuIdx - 1 + MENU_ITEMS.length) % MENU_ITEMS.length];
-      const currItem = MENU_ITEMS[state.menuIdx];
-      const nextItem = MENU_ITEMS[(state.menuIdx + 1) % MENU_ITEMS.length];
-
-      const prefix = state.prog === 0 ? "*" : `*P0${state.prog} `;
-      document.getElementById("lcdPrevName").textContent = `${prefix}${prevItem.label}`;
-      document.getElementById("lcdPrevVal").textContent = getParamRawValue(prevItem.key);
-
-      document.getElementById("lcdSelName").textContent = `►${currItem.label}`;
-      document.getElementById("lcdSelVal").textContent = getParamWithUnit(currItem);
-
-      document.getElementById("lcdNextName").textContent = `•${nextItem.label}`;
-      document.getElementById("lcdNextVal").textContent = state.running
-        ? formatClock(state.timerSec)
-        : getParamWithUnit(nextItem);
-
-      const fCh = (v) => String(v).padStart(3, " ");
-      document.getElementById("lcdCh1").textContent = `ch1:${fCh(state.ch[0])}`;
-      document.getElementById("lcdCh3").textContent = `ch3:${fCh(state.ch[2])}`;
-      document.getElementById("lcdCh2").textContent = `ch2:${fCh(state.ch[1])}`;
-      document.getElementById("lcdCh4").textContent = `ch4:${fCh(state.ch[3])}`;
-
-      const badge = document.getElementById("statusBadge");
-      badge.textContent = state.running ? `EMITINDO ${getPhaseName()}` : "STOP";
-      badge.classList.toggle("running", state.running);
-
-      let activeCount = 0;
-      state.ch.forEach((val, i) => {
-        document.getElementById(`pill${i + 1}`).textContent = val;
-        if (state.running && val > 0) activeCount++;
-      });
-
-      document.getElementById("powerLed").classList.toggle("emitting", state.running || activeCount > 0);
-      document.getElementById("scopeInfo").textContent = `${activeCount} canal(is) ativo(s)`;
-    }
-
-    setInterval(() => {
-      if (!state.running) return;
-      state.cycleTime += 1;
-      if (state.timerSec > 0) {
-        state.timerSec -= 1;
-        if (state.timerSec === 0) {
-          state.running = false;
-          state.ch = [0, 0, 0, 0];
-          showToast("Tempo concluído!");
-        }
-      }
-      renderLCD();
-    }, 1000);
-
-    const canvas = document.getElementById("scopeCanvas");
-    const ctx = canvas.getContext("2d");
-    const CH_COLORS = ["#f59e0b", "#94a3b8", "#38bdf8", "#34d399"];
-    let wavePhase = 0;
-
-    function drawScope() {
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-
-      ctx.strokeStyle = "rgba(148, 163, 184, 0.14)";
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 40) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-      for (let y = 0; y < h; y += 36) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      const activeHz = getDisplayedFreq();
-      const vifAmpMod = state.vif && state.running ? (0.82 + 0.18 * Math.sin(wavePhase * 0.35)) : 1;
-      const freqScale = Math.max(1, activeHz / 25);
-      wavePhase += 0.08 * freqScale;
-
-      state.ch.forEach((amp, idx) => {
-        const baseY = (h / 5) * (idx + 1);
-        const env = getEnvelopeFactor(idx);
-        ctx.strokeStyle = CH_COLORS[idx];
-        ctx.lineWidth = 2.2;
-        ctx.beginPath();
-
-        for (let x = 0; x < w; x++) {
-          let y = baseY;
-          if (state.running && amp > 0 && env > 0) {
-            const p = ((x * 0.04 * freqScale + wavePhase + idx) % (Math.PI * 2));
-            const pulse = p < 1.1 ? 1 : (p < 2.2 ? -1 : 0);
-            const height = (amp / 120) * 24 * env * vifAmpMod;
-            y = baseY - pulse * height;
-          }
-          if (x === 0) ctx.moveTo(x, y);
-          else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      });
-
-      requestAnimationFrame(drawScope);
-    }
-
-    document.getElementById("btnCalibrate").addEventListener("click", (e) => {
-      stage.classList.toggle("calibrate");
-      e.target.classList.toggle("active");
-    });
-
-    document.getElementById("btnReset").addEventListener("click", () => {
-      state.ch = [0, 0, 0, 0];
-      showToast("Intensidades zeradas");
-      renderLCD();
-    });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
-      });
-    });
-
-    document.querySelectorAll(".btn-apply").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const c = CASES[Number(btn.dataset.case)];
-        state.running = false;
-        state.prog = 0;
-        state.ch = [0, 0, 0, 0];
-        state.correnteIdx = c.correnteIdx;
-        state.modoIdx = c.modoIdx;
-        state.vif = c.vif;
-        state.freq = c.freq;
-        state.pulso = c.pulso;
-        state.rise = c.rise; state.on = c.on; state.decay = c.decay; state.off = c.off;
-        state.timerMin = c.timerMin;
-        state.timerSec = c.timerMin * 60;
-        renderLCD();
-        showToast(c.label + " carregado");
-      });
-    });
-
-    renderLCD();
-    drawScope();
-  </script>
-</body>
-</html>
+        state
